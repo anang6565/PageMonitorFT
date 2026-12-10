@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082e57">
+  <title>Kalender Harian Fakultas Teknik UWKS</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #fff;
+    }
+
+    /* Posisi jam: sesuaikan CLOCK_TOP setelah melihat hasil di monitor.
+       Nilai lebih kecil = jam naik; nilai lebih besar = jam turun. */
+    :root {
+      --clock-top: 14.2%;
+      --digit-h: clamp(22px, 5.2vw, 38px);
+      --digit-w: clamp(13px, 3.0vw, 24px);
+      --navy: #082e57;
+      --gold: #eabf16;
+    }
+
+    #slides {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 1;
+    }
+
+    #clock-overlay {
+      position: fixed;
+      z-index: 5;
+      top: var(--clock-top);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .clock {
+      height: var(--digit-h);
+      display: flex;
+      align-items: center;
+      gap: clamp(2px, .45vw, 5px);
+    }
+    .digit {
+      position: relative;
+      width: var(--digit-w);
+      height: 100%;
+    }
+    .seg {
+      position: absolute;
+      background: rgba(8,46,87,.08);
+      border-radius: 2px;
+    }
+    .seg.a, .seg.g, .seg.d {
+      width: 68%; height: 10%; left: 16%;
+    }
+    .seg.a { top: 0; }
+    .seg.g { top: 45%; }
+    .seg.d { bottom: 0; }
+    .seg.f, .seg.b, .seg.e, .seg.c {
+      width: 10%; height: 38%;
+    }
+    .seg.f { left: 7%; top: 7%; }
+    .seg.b { right: 7%; top: 7%; }
+    .seg.e { left: 7%; bottom: 7%; }
+    .seg.c { right: 7%; bottom: 7%; }
+
+    .digit[data-v="0"] .a, .digit[data-v="0"] .b,
+    .digit[data-v="0"] .c, .digit[data-v="0"] .d,
+    .digit[data-v="0"] .e, .digit[data-v="0"] .f,
+    .digit[data-v="1"] .b, .digit[data-v="1"] .c,
+    .digit[data-v="2"] .a, .digit[data-v="2"] .b,
+    .digit[data-v="2"] .g, .digit[data-v="2"] .e,
+    .digit[data-v="2"] .d,
+    .digit[data-v="3"] .a, .digit[data-v="3"] .b,
+    .digit[data-v="3"] .g, .digit[data-v="3"] .c,
+    .digit[data-v="3"] .d,
+    .digit[data-v="4"] .f, .digit[data-v="4"] .g,
+    .digit[data-v="4"] .b, .digit[data-v="4"] .c,
+    .digit[data-v="5"] .a, .digit[data-v="5"] .f,
+    .digit[data-v="5"] .g, .digit[data-v="5"] .c,
+    .digit[data-v="5"] .d,
+    .digit[data-v="6"] .a, .digit[data-v="6"] .f,
+    .digit[data-v="6"] .g, .digit[data-v="6"] .e,
+    .digit[data-v="6"] .c, .digit[data-v="6"] .d,
+    .digit[data-v="7"] .a, .digit[data-v="7"] .b,
+    .digit[data-v="7"] .c,
+    .digit[data-v="8"] .a, .digit[data-v="8"] .b,
+    .digit[data-v="8"] .c, .digit[data-v="8"] .d,
+    .digit[data-v="8"] .e, .digit[data-v="8"] .f,
+    .digit[data-v="8"] .g,
+    .digit[data-v="9"] .a, .digit[data-v="9"] .b,
+    .digit[data-v="9"] .c, .digit[data-v="9"] .d,
+    .digit[data-v="9"] .f, .digit[data-v="9"] .g {
+      background: var(--navy);
+    }
+
+    .colon {
+      color: var(--gold);
+      font: 700 clamp(19px, 4.5vw, 30px)/1 Arial, sans-serif;
+      padding: 0 1px 3px;
+    }
+    .timezone {
+      margin-top: 3px;
+      color: var(--navy);
+      font: 700 clamp(6px, 1.3vw, 9px)/1 Arial, sans-serif;
+      letter-spacing: 1.5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Slide asli dipublikasikan melalui Google Slides > Publish to web > Embed -->
+  <iframe
+    id="slides"
+    title="Kalender Harian Fakultas Teknik UWKS"
+    src="https://docs.google.com/presentation/d/1CJi1IsJuaJuMe95hze-EF8ekrDJ2dRG9gkRW0f3jib4/pubembed?start=false&amp;loop=false&amp;delayms=3000"
+    allowfullscreen>
+  </iframe>
+
+  <!-- Jam transparan; tidak mengubah isi Google Slides -->
+  <div id="clock-overlay" aria-label="Jam digital WIB">
+    <div class="clock">
+      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
+      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
+      <span class="colon">:</span>
+      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
+      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
+      <span class="colon">:</span>
+      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
+      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
+    </div>
+    <div class="timezone">WIB • ASIA/JAKARTA</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(new Date());
+
+      const values = {};
+      parts.forEach(part => values[part.type] = part.value);
+      const digits = (values.hour + values.minute + values.second).split("");
+
+      document.querySelectorAll(".digit").forEach((digit, index) => {
+        digit.dataset.v = digits[index];
+      });
+    }
+
+    function startClock() {
+      updateClock();
+      const delay = 1000 - (Date.now() % 1000);
+      setTimeout(() => {
+        updateClock();
+        setInterval(updateClock, 1000);
+      }, delay);
+    }
+    startClock();
+  </script>
+</body>
+</html>
