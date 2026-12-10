@@ -36,9 +36,11 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
 .month-title{flex:0 0 auto;text-align:center;font-size:clamp(14px,2.7vw,27px);line-height:1.1;font-weight:900;margin-bottom:clamp(5px,.8vh,10px)}
 .month-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(6,minmax(0,1fr));gap:clamp(2px,.35vh,5px);text-align:center}
 .day-heading,.day-cell{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;border-radius:clamp(4px,.7vw,9px);font-weight:800}
-.day-heading{padding:3px 1px;background:var(--navy);color:#fff;font-size:clamp(9px,1.7vw,17px)}
-.day-cell{padding:1px;font-size:clamp(10px,2vw,20px);font-variant-numeric:tabular-nums}
-.day-cell.sunday{color:var(--red)}.day-cell.today{background:var(--gold);color:var(--navy);box-shadow:0 2px 5px rgba(213,189,89,.55)}.day-cell.empty{visibility:hidden}
+.day-heading{padding:5px 2px;background:var(--navy);color:#fff;font-size:clamp(12px,1.9vw,20px)}
+.day-cell{padding:2px;font-size:clamp(18px,3vw,34px);font-weight:800;font-variant-numeric:tabular-nums}
+.day-cell.sunday{color:var(--red)}
+.day-cell.today{background:var(--gold);color:var(--navy);font-size:clamp(20px,3.2vw,36px);font-weight:900;box-shadow:0 2px 5px rgba(213,189,89,.55)}
+.day-cell.empty{visibility:hidden}
 .motivation{flex:0 0 auto;position:relative;overflow:hidden;border-radius:clamp(14px,2.5vw,25px);padding:clamp(9px,1.7vh,19px) clamp(9px,1.8vw,20px);background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;text-align:center}
 .motivation:before{content:"";position:absolute;top:0;left:0;width:100%;height:clamp(3px,.6vh,7px);background:var(--gold)}
 .motivation h2{margin:3px 0 0;font-size:clamp(18px,3.8vw,39px);line-height:1.05;font-weight:900}
@@ -59,34 +61,22 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
 @media(max-width:360px){.identity small{white-space:normal}.values span{font-size:7px;padding-left:4px;padding-right:4px}.digit{width:23px;flex-basis:23px}}
 @media(prefers-reduced-motion:reduce){.segment{transition:none}}
 
- /* =========================================
-   UWKS - PERBESAR ANGKA KALENDER BULANAN
-   ========================================= */
-
-/* Angka tanggal */
-.calendar-grid .calendar-day,
-.calendar-grid .day-number,
-.calendar-grid .date-number {
-    font-size: 34px !important;
-    font-weight: 700 !important;
-}
-
-/* Nama hari */
-.calendar-grid .weekday,
-.calendar-grid .day-header {
-    font-size: 19px !important;
-    font-weight: 700 !important;
-}
-
-/* Ruang setiap kotak tanggal */
-.calendar-grid > * {
-    min-height: 65px;
-}
-
-/* Tanggal hari ini */
-.calendar-grid .today {
-    font-size: 36px !important;
-    font-weight: 800 !important;
+ 
+/* Quote motivasi dinamis */
+.daily-quote{
+  min-height:2.15em;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:3px 0 0;
+  padding:0 2px;
+  color:var(--gold);
+  font-size:clamp(19px,3.8vw,40px);
+  line-height:1.08;
+  font-weight:900;
+  text-align:center;
+  overflow-wrap:anywhere;
+  transition:opacity .4s ease-in-out;
 }
 </style>
 </head>
@@ -97,7 +87,7 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
   <section class="clock-section" aria-label="Jam WIB"><div class="clock" id="clock" aria-live="off"></div><div class="clock-caption">WIB • ASIA/JAKARTA</div></section>
   <section class="date-card" aria-label="Tanggal hari ini"><div class="weekday" id="weekday">-</div><div class="date-number" id="dateNumber">00</div><div class="month-year" id="monthYear">-</div></section>
   <section class="month-card" aria-label="Kalender bulanan"><div class="month-title" id="calendarTitle">-</div><div class="month-grid" id="monthGrid"></div></section>
-  <section class="motivation"><h2>HARI INI SAATNYA</h2><h3>BERKARYA!</h3><p>Disiplin • Kolaborasi • Inovasi</p><hr><p>Pantau jadwal kuliah dan pengumuman akademik melalui kanal resmi UWKS.</p><div class="values"><span>📖 BELAJAR</span><span>👥 BERKOLABORASI</span><span>🏆 BERPRESTASI</span></div></section>
+  <section class="motivation"><div class="daily-quote" id="dailyQuote" aria-live="polite">HARI INI SAATNYA BERKARYA!</div><p>Disiplin • Kolaborasi • Inovasi</p><hr><p>Pantau jadwal kuliah dan pengumuman akademik melalui kanal resmi UWKS.</p><div class="values"><span>📖 BELAJAR</span><span>👥 BERKOLABORASI</span><span>🏆 BERPRESTASI</span></div></section>
   <footer class="footer"><strong>FT THE FUTURE!</strong><br><strong><span>BELONGS TO THE BEST</span></strong><small>FAKULTAS TEKNIK • UWKS SURABAYA</small></footer>
 </main>
 <script>
@@ -156,5 +146,72 @@ function tick(){updateClock();updateDate();}
 tick();window.setInterval(tick,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();});
 </script>
+
+
+<script>
+'use strict';
+
+// Quote disimpan di file quotes.txt pada folder yang sama dengan index.html.
+const QUOTE_FILE = './quotes.txt';
+const quoteElement = document.getElementById('dailyQuote');
+
+let quotes = [];
+let previousQuoteIndex = -1;
+
+function displayRandomQuote() {
+  if (!quoteElement || quotes.length === 0) return;
+
+  let nextIndex = 0;
+  if (quotes.length > 1) {
+    do {
+      nextIndex = Math.floor(Math.random() * quotes.length);
+    } while (nextIndex === previousQuoteIndex);
+  }
+
+  previousQuoteIndex = nextIndex;
+  quoteElement.style.opacity = '0';
+
+  window.setTimeout(() => {
+    quoteElement.textContent = quotes[nextIndex];
+    quoteElement.style.opacity = '1';
+  }, 350);
+}
+
+async function loadQuotes() {
+  if (!quoteElement) return;
+
+  try {
+    const response = await fetch(QUOTE_FILE + '?v=' + Date.now(), {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status + ' saat membaca quotes.txt');
+    }
+
+    const text = await response.text();
+    quotes = text
+      .split(/\r?\n/)
+      .map(line => line.trim())
+      .filter(line => line.length > 0 && !line.startsWith('#'));
+
+    if (quotes.length === 0) {
+      throw new Error('quotes.txt belum berisi quote.');
+    }
+
+    displayRandomQuote();
+    console.log('UWKS: ' + quotes.length + ' quote berhasil dimuat.');
+  } catch (error) {
+    console.error('UWKS quote:', error);
+    quoteElement.textContent = 'HARI INI SAATNYA BERKARYA!';
+    quoteElement.style.opacity = '1';
+  }
+}
+
+loadQuotes();
+window.setInterval(displayRandomQuote, 3000);
+</script>
+
+ 
 </body>
 </html>
