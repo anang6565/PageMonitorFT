@@ -1,174 +1,561 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#082e57">
-  <title>Kalender Harian Fakultas Teknik UWKS</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; width: 100%; height: 100%;
-      overflow: hidden; background: #fff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#082e57">
+<title>Digital Calendar Fakultas Teknik UWKS</title>
 
-    /* Posisi jam: sesuaikan CLOCK_TOP setelah melihat hasil di monitor.
-       Nilai lebih kecil = jam naik; nilai lebih besar = jam turun. */
-    :root {
-      --clock-top: 14.2%;
-      --digit-h: clamp(22px, 5.2vw, 38px);
-      --digit-w: clamp(13px, 3.0vw, 24px);
-      --navy: #082e57;
-      --gold: #eabf16;
-    }
+<style>
+:root {
+  --navy: #082e57;
+  --blue: #07539a;
+  --gold: #f5c400;
+  --white: #ffffff;
+  --red: #d52b35;
+}
 
-    #slides {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      z-index: 1;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    #clock-overlay {
-      position: fixed;
-      z-index: 5;
-      top: var(--clock-top);
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      white-space: nowrap;
-    }
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+}
 
-    .clock {
-      height: var(--digit-h);
-      display: flex;
-      align-items: center;
-      gap: clamp(2px, .45vw, 5px);
-    }
-    .digit {
-      position: relative;
-      width: var(--digit-w);
-      height: 100%;
-    }
-    .seg {
-      position: absolute;
-      background: rgba(8,46,87,.08);
-      border-radius: 2px;
-    }
-    .seg.a, .seg.g, .seg.d {
-      width: 68%; height: 10%; left: 16%;
-    }
-    .seg.a { top: 0; }
-    .seg.g { top: 45%; }
-    .seg.d { bottom: 0; }
-    .seg.f, .seg.b, .seg.e, .seg.c {
-      width: 10%; height: 38%;
-    }
-    .seg.f { left: 7%; top: 7%; }
-    .seg.b { right: 7%; top: 7%; }
-    .seg.e { left: 7%; bottom: 7%; }
-    .seg.c { right: 7%; bottom: 7%; }
+.calendar-page {
+  width: 100%;
+  max-width: 650px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 22px 22px 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #eaf4fc 0, transparent 24%),
+    #fff;
+}
 
-    .digit[data-v="0"] .a, .digit[data-v="0"] .b,
-    .digit[data-v="0"] .c, .digit[data-v="0"] .d,
-    .digit[data-v="0"] .e, .digit[data-v="0"] .f,
-    .digit[data-v="1"] .b, .digit[data-v="1"] .c,
-    .digit[data-v="2"] .a, .digit[data-v="2"] .b,
-    .digit[data-v="2"] .g, .digit[data-v="2"] .e,
-    .digit[data-v="2"] .d,
-    .digit[data-v="3"] .a, .digit[data-v="3"] .b,
-    .digit[data-v="3"] .g, .digit[data-v="3"] .c,
-    .digit[data-v="3"] .d,
-    .digit[data-v="4"] .f, .digit[data-v="4"] .g,
-    .digit[data-v="4"] .b, .digit[data-v="4"] .c,
-    .digit[data-v="5"] .a, .digit[data-v="5"] .f,
-    .digit[data-v="5"] .g, .digit[data-v="5"] .c,
-    .digit[data-v="5"] .d,
-    .digit[data-v="6"] .a, .digit[data-v="6"] .f,
-    .digit[data-v="6"] .g, .digit[data-v="6"] .e,
-    .digit[data-v="6"] .c, .digit[data-v="6"] .d,
-    .digit[data-v="7"] .a, .digit[data-v="7"] .b,
-    .digit[data-v="7"] .c,
-    .digit[data-v="8"] .a, .digit[data-v="8"] .b,
-    .digit[data-v="8"] .c, .digit[data-v="8"] .d,
-    .digit[data-v="8"] .e, .digit[data-v="8"] .f,
-    .digit[data-v="8"] .g,
-    .digit[data-v="9"] .a, .digit[data-v="9"] .b,
-    .digit[data-v="9"] .c, .digit[data-v="9"] .d,
-    .digit[data-v="9"] .f, .digit[data-v="9"] .g {
-      background: var(--navy);
-    }
+/* HEADER */
 
-    .colon {
-      color: var(--gold);
-      font: 700 clamp(19px, 4.5vw, 30px)/1 Arial, sans-serif;
-      padding: 0 1px 3px;
-    }
-    .timezone {
-      margin-top: 3px;
-      color: var(--navy);
-      font: 700 clamp(6px, 1.3vw, 9px)/1 Arial, sans-serif;
-      letter-spacing: 1.5px;
-    }
-  </style>
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 4px solid var(--gold);
+  padding: 5px 0 13px;
+}
+
+.logo {
+  font-size: clamp(30px, 8vw, 45px);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.identity {
+  border-left: 2px solid var(--navy);
+  padding-left: 12px;
+}
+
+.identity strong {
+  display: block;
+  font-size: clamp(14px, 3.5vw, 20px);
+}
+
+.identity small {
+  font-size: clamp(8px, 2vw, 11px);
+  font-weight: bold;
+}
+
+/* LABEL */
+
+.label {
+  margin: 0 auto;
+  padding: 9px 32px;
+  background: var(--navy);
+  color: white;
+  border-radius: 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 16px;
+  box-shadow: 3px 4px 0 var(--gold);
+}
+
+/* DIGITAL CLOCK */
+
+.clock-section {
+  text-align: center;
+  padding: 4px 0;
+}
+
+.clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, 1vw, 9px);
+}
+
+.digit {
+  position: relative;
+  width: clamp(24px, 8vw, 48px);
+  height: clamp(43px, 13vw, 82px);
+}
+
+.segment {
+  position: absolute;
+  background: #e8edf1;
+  border-radius: 5px;
+  opacity: .9;
+}
+
+.segment.on {
+  background: var(--navy);
+  box-shadow: 0 0 5px rgba(8,46,87,.15);
+}
+
+.segment.a, .segment.g, .segment.d {
+  width: 65%;
+  height: 9%;
+  left: 17.5%;
+}
+
+.segment.a { top: 0; }
+.segment.g { top: 45.5%; }
+.segment.d { bottom: 0; }
+
+.segment.b, .segment.c, .segment.e, .segment.f {
+  width: 12%;
+  height: 39%;
+}
+
+.segment.f { top: 5%; left: 7%; }
+.segment.b { top: 5%; right: 7%; }
+.segment.e { bottom: 5%; left: 7%; }
+.segment.c { bottom: 5%; right: 7%; }
+
+.colon {
+  color: var(--gold);
+  font-size: clamp(28px, 8vw, 45px);
+  font-weight: bold;
+  line-height: 1;
+}
+
+.clock-caption {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+/* DATE CARD */
+
+.date-card {
+  border: 4px solid var(--gold);
+  border-radius: 32px;
+  padding: 12px 10px 14px;
+  text-align: center;
+  position: relative;
+}
+
+.weekday {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: bold;
+}
+
+.date-number {
+  font-size: clamp(100px, 26vw, 165px);
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -5px;
+}
+
+.month-year {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 9px 30px;
+  border-radius: 30px;
+  min-width: 65%;
+  font-size: clamp(17px, 4vw, 25px);
+  font-weight: 900;
+}
+
+/* MONTHLY CALENDAR */
+
+.month-card {
+  border: 1px solid #d8dfe7;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 3px 9px rgba(0,0,0,.06);
+}
+
+.month-title {
+  font-size: clamp(19px, 4vw, 25px);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.day-heading {
+  background: var(--navy);
+  color: white;
+  border-radius: 7px;
+  padding: 7px 1px;
+  font-size: clamp(10px, 2.5vw, 14px);
+  font-weight: bold;
+}
+
+.day-cell {
+  padding: 8px 1px;
+  border-radius: 8px;
+  font-size: clamp(13px, 3vw, 18px);
+  font-weight: bold;
+  min-height: 35px;
+}
+
+.day-cell.sunday {
+  color: var(--red);
+}
+
+.day-cell.today {
+  background: var(--gold);
+  color: var(--navy);
+  box-shadow: 0 2px 5px #d5bd59;
+}
+
+.day-cell.empty {
+  visibility: hidden;
+}
+
+/* MOTIVATION */
+
+.motivation {
+  border-radius: 22px;
+  padding: 17px 12px;
+  background: linear-gradient(135deg, #082e57, #07539a);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.motivation::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 7px;
+  background: var(--gold);
+}
+
+.motivation h2 {
+  margin: 5px 0 0;
+  font-size: clamp(24px, 6vw, 36px);
+  font-weight: 900;
+}
+
+.motivation h3 {
+  color: var(--gold);
+  font-size: clamp(27px, 7vw, 40px);
+  font-style: italic;
+  margin: 0;
+  font-weight: 900;
+}
+
+.motivation p {
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.values {
+  display: flex;
+  justify-content: space-around;
+  gap: 5px;
+  margin-top: 13px;
+}
+
+.values span {
+  background: white;
+  color: var(--navy);
+  border-radius: 20px;
+  padding: 7px 9px;
+  font-size: clamp(9px, 2vw, 13px);
+  font-weight: bold;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 12px 5px;
+  border-top: 3px solid var(--gold);
+}
+
+.footer strong {
+  font-size: clamp(20px, 5vw, 29px);
+  font-weight: 900;
+}
+
+.footer span {
+  color: #d89c00;
+}
+
+.footer small {
+  display: block;
+  margin-top: 5px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+@media (min-width: 700px) {
+  .calendar-page {
+    max-width: 650px;
+    padding: 28px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <!-- Slide asli dipublikasikan melalui Google Slides > Publish to web > Embed -->
-  <iframe
-    id="slides"
-    title="Kalender Harian Fakultas Teknik UWKS"
-    src="https://docs.google.com/presentation/d/1CJi1IsJuaJuMe95hze-EF8ekrDJ2dRG9gkRW0f3jib4/pubembed?start=false&amp;loop=false&amp;delayms=3000"
-    allowfullscreen>
-  </iframe>
 
-  <!-- Jam transparan; tidak mengubah isi Google Slides -->
-  <div id="clock-overlay" aria-label="Jam digital WIB">
-    <div class="clock">
-      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
-      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
-      <span class="colon">:</span>
-      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
-      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
-      <span class="colon">:</span>
-      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
-      <div class="digit" data-v="0"><i class="seg a"></i><i class="seg b"></i><i class="seg c"></i><i class="seg d"></i><i class="seg e"></i><i class="seg f"></i><i class="seg g"></i></div>
+<div class="calendar-page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">UWKS</div>
+    <div class="identity">
+      <strong>FAKULTAS TEKNIK</strong>
+      <small>UNIVERSITAS WIJAYA KUSUMA SURABAYA</small>
     </div>
-    <div class="timezone">WIB • ASIA/JAKARTA</div>
-  </div>
+  </header>
 
-  <script>
-    function updateClock() {
-      const parts = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Jakarta",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hourCycle: "h23"
-      }).formatToParts(new Date());
+  <div class="label">▦ KALENDER HARIAN</div>
 
-      const values = {};
-      parts.forEach(part => values[part.type] = part.value);
-      const digits = (values.hour + values.minute + values.second).split("");
+  <!-- JAM DIGITAL -->
+  <section class="clock-section">
+    <div class="clock" id="clock"></div>
+    <div class="clock-caption">WIB • ASIA/JAKARTA</div>
+  </section>
 
-      document.querySelectorAll(".digit").forEach((digit, index) => {
-        digit.dataset.v = digits[index];
-      });
+  <!-- TANGGAL -->
+  <section class="date-card">
+    <div class="weekday" id="weekday">-</div>
+    <div class="date-number" id="dateNumber">00</div>
+    <div class="month-year" id="monthYear">-</div>
+  </section>
+
+  <!-- KALENDER BULANAN -->
+  <section class="month-card">
+    <div class="month-title" id="calendarTitle">-</div>
+    <div class="month-grid" id="monthGrid"></div>
+  </section>
+
+  <!-- MOTIVASI -->
+  <section class="motivation">
+    <h2>HARI INI SAATNYA</h2>
+    <h3>BERKARYA!</h3>
+    <p>Disiplin • Kolaborasi • Inovasi</p>
+    <hr style="border-color:#ffffff66">
+    <p>Pantau jadwal kuliah dan pengumuman akademik melalui kanal resmi UWKS.</p>
+    <div class="values">
+      <span>📖 BELAJAR</span>
+      <span>👥 BERKOLABORASI</span>
+      <span>🏆 BERPRESTASI</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <strong>FT THE FUTURE!</strong>
+    <br>
+    <strong><span>BELONGS TO THE BEST</span></strong>
+    <small>FAKULTAS TEKNIK • UWKS SURABAYA</small>
+  </footer>
+
+</div>
+
+<script>
+const TIMEZONE = "Asia/Jakarta";
+
+const DAYS = [
+  "MINGGU","SENIN","SELASA","RABU",
+  "KAMIS","JUMAT","SABTU"
+];
+
+const MONTHS = [
+  "JANUARI","FEBRUARI","MARET","APRIL",
+  "MEI","JUNI","JULI","AGUSTUS",
+  "SEPTEMBER","OKTOBER","NOVEMBER","DESEMBER"
+];
+
+const SEGMENTS = {
+  "0":"abcdef",
+  "1":"bc",
+  "2":"abdeg",
+  "3":"abcdg",
+  "4":"bcfg",
+  "5":"acdfg",
+  "6":"acdefg",
+  "7":"abc",
+  "8":"abcdefg",
+  "9":"abcdfg"
+};
+
+function getJakartaDate() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const result = {};
+  parts.forEach(p => result[p.type] = p.value);
+  return result;
+}
+
+function makeDigit(number) {
+  const digit = document.createElement("div");
+  digit.className = "digit";
+
+  for (const name of "abcdefg") {
+    const segment = document.createElement("span");
+    segment.className = "segment " + name;
+
+    if (SEGMENTS[number].includes(name)) {
+      segment.classList.add("on");
     }
 
-    function startClock() {
-      updateClock();
-      const delay = 1000 - (Date.now() % 1000);
-      setTimeout(() => {
-        updateClock();
-        setInterval(updateClock, 1000);
-      }, delay);
+    digit.appendChild(segment);
+  }
+
+  return digit;
+}
+
+function updateClock() {
+  const t = getJakartaDate();
+  const time = t.hour + t.minute + t.second;
+  const clock = document.getElementById("clock");
+
+  clock.replaceChildren();
+
+  time.split("").forEach((number, index) => {
+    if (index === 2 || index === 4) {
+      const colon = document.createElement("span");
+      colon.className = "colon";
+      colon.textContent = ":";
+      clock.appendChild(colon);
     }
-    startClock();
-  </script>
+
+    clock.appendChild(makeDigit(number));
+  });
+}
+
+function updateDate() {
+  const t = getJakartaDate();
+
+  const year = Number(t.year);
+  const month = Number(t.month) - 1;
+  const day = Number(t.day);
+
+  const date = new Date(Date.UTC(year, month, day));
+
+  const weekday = date.getUTCDay();
+
+  document.getElementById("weekday").textContent =
+    DAYS[weekday];
+
+  document.getElementById("dateNumber").textContent =
+    String(day).padStart(2, "0");
+
+  document.getElementById("monthYear").textContent =
+    MONTHS[month] + " " + year;
+
+  buildCalendar(year, month, day);
+}
+
+function buildCalendar(year, month, today) {
+  const grid = document.getElementById("monthGrid");
+
+  grid.replaceChildren();
+
+  document.getElementById("calendarTitle").textContent =
+    MONTHS[month] + " " + year;
+
+  const headings = [
+    "MIN","SEN","SEL","RAB","KAM","JUM","SAB"
+  ];
+
+  headings.forEach((name, index) => {
+    const el = document.createElement("div");
+    el.className = "day-heading";
+    el.textContent = name;
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(
+    Date.UTC(year, month, 1)
+  ).getUTCDay();
+
+  const totalDays = new Date(
+    Date.UTC(year, month + 1, 0)
+  ).getUTCDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("div");
+    empty.className = "day-cell empty";
+    grid.appendChild(empty);
+  }
+
+  for (let day = 1; day <= totalDays; day++) {
+    const cell = document.createElement("div");
+    const weekday = (firstDay + day - 1) % 7;
+
+    cell.className = "day-cell";
+
+    if (weekday === 0) {
+      cell.classList.add("sunday");
+    }
+
+    if (day === today) {
+      cell.classList.add("today");
+    }
+
+    cell.textContent = day;
+    grid.appendChild(cell);
+  }
+}
+
+// Jalankan jam setiap detik
+updateClock();
+setInterval(updateClock, 1000);
+
+// Tanggal dan kalender diperiksa setiap detik
+updateDate();
+setInterval(updateDate, 1000);
+
+</script>
+
 </body>
 </html>
