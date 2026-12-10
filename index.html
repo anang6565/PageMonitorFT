@@ -58,6 +58,36 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
 @media(max-height:760px) and (orientation:portrait){.calendar-page{gap:4px;padding-top:7px;padding-bottom:6px}.date-card{min-height:0;padding-top:5px;padding-bottom:6px}.date-number{font-size:clamp(65px,14vh,120px)}.month-card{min-height:90px;padding:5px}.motivation{padding-top:7px;padding-bottom:7px}.motivation p{margin:3px 0}.footer{padding-top:4px}}
 @media(max-width:360px){.identity small{white-space:normal}.values span{font-size:7px;padding-left:4px;padding-right:4px}.digit{width:23px;flex-basis:23px}}
 @media(prefers-reduced-motion:reduce){.segment{transition:none}}
+
+ /* =========================================
+   UWKS - PERBESAR ANGKA KALENDER BULANAN
+   ========================================= */
+
+/* Angka tanggal */
+.calendar-grid .calendar-day,
+.calendar-grid .day-number,
+.calendar-grid .date-number {
+    font-size: 34px !important;
+    font-weight: 700 !important;
+}
+
+/* Nama hari */
+.calendar-grid .weekday,
+.calendar-grid .day-header {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+}
+
+/* Ruang setiap kotak tanggal */
+.calendar-grid > * {
+    min-height: 65px;
+}
+
+/* Tanggal hari ini */
+.calendar-grid .today {
+    font-size: 36px !important;
+    font-weight: 800 !important;
+}
 </style>
 </head>
 <body>
