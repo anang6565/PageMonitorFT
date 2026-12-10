@@ -11,7 +11,11 @@
 html,body{width:100%;height:100%;min-height:100%;margin:0;padding:0;overflow:hidden}
 body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
 .calendar-page{width:100%;height:100vh;height:100dvh;min-height:0;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) clamp(12px,3.2vw,34px) max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:clamp(5px,1.1vh,13px);overflow:hidden;background:radial-gradient(ellipse at 100% 0%,#eaf4fc 0,transparent 25%),#fff}
-.header{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(9px,1.5vw,18px);padding:2px 0 clamp(6px,1vh,12px);border-bottom:clamp(2px,.35vh,4px) solid var(--gold);min-width:0}\n.header-logo{display:block;width:clamp(42px,8.5vw,76px);height:clamp(42px,8.5vw,76px);max-height:8vh;flex:0 0 auto;object-fit:contain;object-position:center}\n.identity{display:flex;align-items:center;gap:clamp(7px,1.2vw,14px);min-width:0;color:var(--navy);text-align:left}\n.identity-divider{width:2px;height:clamp(30px,5.5vh,52px);background:var(--navy);opacity:.8;flex:0 0 auto}\n.identity-copy{display:flex;flex-direction:column;min-width:0;line-height:1.05}\n.identity-copy strong{font-size:clamp(16px,3vw,29px);font-weight:900;letter-spacing:-.4px;white-space:nowrap}\n.identity-copy span{font-size:clamp(9px,1.55vw,15px);font-weight:900;white-space:nowrap}\n.identity-copy small{margin-top:3px;font-size:clamp(6px,1vw,10px);font-weight:700;white-space:nowrap;letter-spacing:.1px}
+.header{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,18px);padding:2px 0 clamp(6px,1vh,12px);border-bottom:clamp(2px,.35vh,4px) solid var(--gold);min-width:0}
+.logo{flex:0 0 auto;font-size:clamp(27px,5.6vw,64px);line-height:.95;font-weight:900;letter-spacing:-2px}
+.identity{min-width:0;border-left:2px solid var(--navy);padding-left:clamp(8px,1.4vw,16px)}
+.identity strong{display:block;font-size:clamp(13px,2.5vw,29px);line-height:1.1;white-space:nowrap}
+.identity small{display:block;margin-top:3px;font-size:clamp(7px,1.25vw,14px);line-height:1.15;font-weight:700;white-space:nowrap}
 .label{flex:0 0 auto;align-self:center;padding:clamp(6px,.9vh,11px) clamp(22px,5vw,58px);border-radius:999px;background:var(--navy);color:#fff;font-size:clamp(12px,2.2vw,25px);font-weight:800;letter-spacing:.7px;text-align:center;box-shadow:3px 4px 0 var(--gold);white-space:nowrap}
 .clock-section{flex:0 0 auto;text-align:center;padding:0}
 .clock{display:flex;align-items:center;justify-content:center;gap:clamp(2px,.65vw,8px);width:100%}
@@ -54,7 +58,7 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
  .header{grid-area:header;justify-content:flex-start}.label{grid-area:label;align-self:center}.clock-section{grid-area:clock;align-self:center}.date-card{grid-area:date;min-height:0;justify-content:center}.month-card{grid-area:month;min-height:0}.motivation{grid-area:motivation;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.footer{grid-area:footer}.date-number{font-size:clamp(80px,19vh,190px)}.digit{height:clamp(35px,9vh,75px)}.colon{font-size:clamp(25px,6vh,50px)}
 }
 @media(max-height:760px) and (orientation:portrait){.calendar-page{gap:4px;padding-top:7px;padding-bottom:6px}.date-card{min-height:0;padding-top:5px;padding-bottom:6px}.date-number{font-size:clamp(65px,14vh,120px)}.month-card{min-height:90px;padding:5px}.motivation{padding-top:7px;padding-bottom:7px}.motivation p{margin:3px 0}.footer{padding-top:4px}}
-@media(max-width:360px){.identity-copy strong{font-size:15px}.identity-copy span{font-size:8px}.identity-copy small{font-size:5.5px;white-space:normal}.header-logo{width:38px;height:38px}.values span{font-size:7px;padding-left:4px;padding-right:4px}.digit{width:23px;flex-basis:23px}}
+@media(max-width:360px){.identity small{white-space:normal}.values span{font-size:7px;padding-left:4px;padding-right:4px}.digit{width:23px;flex-basis:23px}}
 @media(prefers-reduced-motion:reduce){.segment{transition:none}}
 
  
@@ -78,7 +82,7 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
 </head>
 <body>
 <main class="calendar-page">
-  <header class="header"><div class="identity"><img class="header-logo" src="./logo-uwks-ft.webp" alt="Lambang Universitas Wijaya Kusuma Surabaya"><span class="identity-divider" aria-hidden="true"></span><div class="identity-copy"><strong>UWKS</strong><span>FAKULTAS TEKNIK</span><small>UNIVERSITAS WIJAYA KUSUMA SURABAYA</small></div></div></header>
+  <header class="header"><div class="logo">UWKS</div><div class="identity"><strong>FAKULTAS TEKNIK</strong><small>UNIVERSITAS WIJAYA KUSUMA SURABAYA</small></div></header>
   <div class="label">▦ KALENDER HARIAN</div>
   <section class="clock-section" aria-label="Jam WIB"><div class="clock" id="clock" aria-live="off"></div><div class="clock-caption">WIB • ASIA/JAKARTA</div></section>
   <section class="date-card" aria-label="Tanggal hari ini"><div class="weekday" id="weekday">-</div><div class="date-number" id="dateNumber">00</div><div class="month-year" id="monthYear">-</div></section>
