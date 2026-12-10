@@ -78,9 +78,53 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
   overflow-wrap:anywhere;
   transition:opacity .4s ease-in-out;
 }
+
+/* Kontrol musik latar */
+.music-control{
+  position:fixed;
+  top:max(8px,env(safe-area-inset-top));
+  right:max(8px,env(safe-area-inset-right));
+  z-index:9999;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:50%;
+  background:rgba(8,46,87,.88);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:20px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+  -webkit-tap-highlight-color:transparent;
+}
+.music-control:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.music-control.is-playing{
+  background:var(--gold);
+  color:var(--navy);
+}
+
 </style>
 </head>
 <body>
+
+<!-- Musik latar: file poppendek.mp4 harus berada satu folder dengan index.html -->
+<audio id="backgroundMusic" src="./poppendek.mp4" preload="auto" loop playsinline></audio>
+<button
+  id="musicControl"
+  class="music-control"
+  type="button"
+  aria-label="Aktifkan musik"
+  title="Aktifkan atau matikan musik"
+>♫</button>
+
+
 <main class="calendar-page">
   <header class="header"><div class="logo">UWKS</div><div class="identity"><strong>FAKULTAS TEKNIK</strong><small>UNIVERSITAS WIJAYA KUSUMA SURABAYA</small></div></header>
   <div class="label">▦ KALENDER HARIAN</div>
@@ -213,5 +257,65 @@ window.setInterval(displayRandomQuote, 3000);
 </script>
 
  
+
+<script>
+'use strict';
+
+// Musik otomatis dicoba saat halaman dibuka.
+// Jika Chrome/monitor memblokir autoplay bersuara, tekan tombol ♫ satu kali.
+(function setupBackgroundMusic(){
+  const music = document.getElementById('backgroundMusic');
+  const button = document.getElementById('musicControl');
+  if (!music || !button) return;
+
+  music.volume = 0.65;
+
+  function updateMusicButton(isPlaying){
+    button.classList.toggle('is-playing', isPlaying);
+    button.textContent = isPlaying ? '♫' : '▶';
+    button.setAttribute('aria-label', isPlaying ? 'Matikan musik' : 'Aktifkan musik');
+    button.title = isPlaying ? 'Matikan musik' : 'Aktifkan musik';
+  }
+
+  async function startMusic(){
+    try {
+      music.muted = false;
+      await music.play();
+      updateMusicButton(true);
+    } catch (error) {
+      updateMusicButton(false);
+      console.info('Autoplay musik diblokir browser. Tekan tombol musik untuk memulai.', error);
+    }
+  }
+
+  button.addEventListener('click', async function(){
+    if (music.paused) {
+      await startMusic();
+    } else {
+      music.pause();
+      updateMusicButton(false);
+    }
+  });
+
+  music.addEventListener('play', function(){ updateMusicButton(true); });
+  music.addEventListener('pause', function(){ updateMusicButton(false); });
+  music.addEventListener('ended', function(){
+    // loop tetap diaktifkan sebagai pengaman.
+    music.currentTime = 0;
+    startMusic();
+  });
+
+  // Percobaan autoplay saat halaman dimuat.
+  startMusic();
+
+  // Saat monitor kembali menampilkan tab, coba lanjutkan jika sebelumnya terhenti.
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && music.paused && button.classList.contains('is-playing')) {
+      startMusic();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
