@@ -141,21 +141,13 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
 .activity-content{
   width:100%;
   color:#fff;
-  font-size:clamp(17px,3.1vw,30px);
-  line-height:1.15;
+  font-size:clamp(22px,4.5vw,40px);
+  line-height:1.18;
   font-weight:900;
   text-align:center;
   overflow-wrap:anywhere;
 }
-.activity-item{margin:2px 0}
-.activity-date{
-  color:var(--gold);
-  font-size:clamp(8px,1.25vw,12px);
-  line-height:1.1;
-  font-weight:800;
-  margin-top:clamp(4px,.6vh,7px);
-  letter-spacing:.6px;
-}
+.activity-item{margin:3px 0}
 
 </style>
 </head>
@@ -181,7 +173,6 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
   <section class="today-activity" aria-label="Agenda akademik hari ini">
     <div class="activity-heading">AGENDA AKADEMIK HARI INI</div>
     <div class="activity-content" id="activityContent">Memuat informasi kegiatan...</div>
-    <div class="activity-date" id="activityDate"></div>
   </section>
   <section class="motivation"><div class="daily-quote" id="dailyQuote" aria-live="polite">HARI INI SAATNYA BERKARYA!</div><p>Disiplin • Kolaborasi • Inovasi</p><hr><p>Pantau jadwal kuliah dan pengumuman akademik melalui kanal resmi UWKS.</p><div class="values"><span>📖 BELAJAR</span><span>👥 BERKOLABORASI</span><span>🏆 BERPRESTASI</span></div></section>
   <footer class="footer"><strong>FT THE FUTURE!</strong><br><strong><span>BELONGS TO THE BEST</span></strong><small>FAKULTAS TEKNIK • UWKS SURABAYA</small></footer>
@@ -384,9 +375,7 @@ window.setInterval(displayRandomQuote, 3000);
   const REFRESH_INTERVAL = 10 * 1000;
 
   const contentElement = document.getElementById('activityContent');
-  const dateElement = document.getElementById('activityDate');
-
-  if (!contentElement || !dateElement) return;
+  if (!contentElement) return;
 
   function getTodayKey(){
     const parts = new Intl.DateTimeFormat('en-CA', {
@@ -433,7 +422,7 @@ window.setInterval(displayRandomQuote, 3000);
     return '';
   }
 
-  function showAgenda(description, todayKey){
+  function showAgenda(description){
     contentElement.replaceChildren();
 
     const entries = String(description || '')
@@ -454,28 +443,10 @@ window.setInterval(displayRandomQuote, 3000);
         contentElement.appendChild(item);
       });
     }
-
-    const dateParts = todayKey.split('-');
-    const date = new Date(Date.UTC(
-      Number(dateParts[0]),
-      Number(dateParts[1]) - 1,
-      Number(dateParts[2])
-    ));
-
-    const formatted = new Intl.DateTimeFormat('id-ID', {
-      timeZone: 'Asia/Jakarta',
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    }).format(date);
-
-    dateElement.textContent = formatted.toUpperCase();
   }
 
   function showAgendaError(message){
     contentElement.textContent = message;
-    dateElement.textContent = 'KALENDER AKADEMIK UWKS';
   }
 
   // Callback global yang dipanggil oleh respons JSONP Google Sheets.
@@ -497,14 +468,14 @@ window.setInterval(displayRandomQuote, 3000);
         const descriptionValue = cells[1] ? cells[1].v : '';
 
         if (parseSheetDate(dateValue) === todayKey){
-          showAgenda(descriptionValue || '', todayKey);
+          showAgenda(descriptionValue || '');
           found = true;
           break;
         }
       }
 
       if (!found){
-        showAgenda('Tidak ada agenda akademik hari ini.', todayKey);
+        showAgenda('Tidak ada agenda akademik hari ini.');
       }
     } catch(error){
       console.error('UWKS agenda:', error);
