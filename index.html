@@ -55,7 +55,7 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
 @media(orientation:portrait){.calendar-page{max-width:100%}.date-card{min-height:clamp(145px,22vh,255px)}.month-card{min-height:105px}}
 @media(orientation:landscape) and (min-width:600px){
  .calendar-page{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"header header" "label clock" "date month" "date motivation" "footer footer";align-items:stretch;gap:1vh 2vw;padding:1.5vh 2vw}
- .header{grid-area:header;justify-content:flex-start}.label{grid-area:label;align-self:center}.clock-section{grid-area:clock;align-self:center}.date-card{grid-area:date;min-height:0;justify-content:center}.month-card{grid-area:month;min-height:0}.motivation{grid-area:motivation;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.footer{grid-area:footer}.date-number{font-size:clamp(80px,19vh,190px)}.digit{height:clamp(35px,9vh,75px)}.colon{font-size:clamp(25px,6vh,50px)}
+ .header{grid-area:header;justify-content:flex-start}.label{grid-area:label;align-self:center}.clock-section{grid-area:clock;align-self:center}.date-card{grid-area:date;min-height:0;justify-content:center}.month-card{grid-area:month;min-height:0}.today-activity{grid-area:4/1/5/2;align-self:stretch}.motivation{grid-area:4/2/5/3;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.footer{grid-area:footer}.date-number{font-size:clamp(80px,19vh,190px)}.digit{height:clamp(35px,9vh,75px)}.colon{font-size:clamp(25px,6vh,50px)}
 }
 @media(max-height:760px) and (orientation:portrait){.calendar-page{gap:4px;padding-top:7px;padding-bottom:6px}.date-card{min-height:0;padding-top:5px;padding-bottom:6px}.date-number{font-size:clamp(65px,14vh,120px)}.month-card{min-height:90px;padding:5px}.motivation{padding-top:7px;padding-bottom:7px}.motivation p{margin:3px 0}.footer{padding-top:4px}}
 @media(max-width:360px){.identity small{white-space:normal}.values span{font-size:7px;padding-left:4px;padding-right:4px}.digit{width:23px;flex-basis:23px}}
@@ -110,6 +110,53 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
   color:var(--navy);
 }
 
+
+/* PANEL AGENDA AKADEMIK HARI INI */
+.today-activity{
+  flex:0 0 auto;
+  width:100%;
+  min-height:clamp(76px,11vh,120px);
+  margin:0;
+  padding:clamp(8px,1.2vh,14px) clamp(10px,2vw,22px);
+  border:2px solid var(--gold);
+  border-radius:clamp(12px,2vw,20px);
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+  box-shadow:0 3px 9px rgba(0,0,0,.10);
+}
+.activity-heading{
+  color:var(--gold);
+  font-size:clamp(10px,1.8vw,16px);
+  line-height:1.1;
+  font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:clamp(4px,.7vh,8px);
+}
+.activity-content{
+  width:100%;
+  color:#fff;
+  font-size:clamp(17px,3.1vw,30px);
+  line-height:1.15;
+  font-weight:900;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.activity-item{margin:2px 0}
+.activity-date{
+  color:var(--gold);
+  font-size:clamp(8px,1.25vw,12px);
+  line-height:1.1;
+  font-weight:800;
+  margin-top:clamp(4px,.6vh,7px);
+  letter-spacing:.6px;
+}
+
 </style>
 </head>
 <body>
@@ -131,6 +178,11 @@ body{background:#fff;color:var(--navy);font-family:Arial,Helvetica,sans-serif}
   <section class="clock-section" aria-label="Jam WIB"><div class="clock" id="clock" aria-live="off"></div><div class="clock-caption">WIB • ASIA/JAKARTA</div></section>
   <section class="date-card" aria-label="Tanggal hari ini"><div class="weekday" id="weekday">-</div><div class="date-number" id="dateNumber">00</div><div class="month-year" id="monthYear">-</div></section>
   <section class="month-card" aria-label="Kalender bulanan"><div class="month-title" id="calendarTitle">-</div><div class="month-grid" id="monthGrid"></div></section>
+  <section class="today-activity" aria-label="Agenda akademik hari ini">
+    <div class="activity-heading">AGENDA AKADEMIK HARI INI</div>
+    <div class="activity-content" id="activityContent">Memuat informasi kegiatan...</div>
+    <div class="activity-date" id="activityDate"></div>
+  </section>
   <section class="motivation"><div class="daily-quote" id="dailyQuote" aria-live="polite">HARI INI SAATNYA BERKARYA!</div><p>Disiplin • Kolaborasi • Inovasi</p><hr><p>Pantau jadwal kuliah dan pengumuman akademik melalui kanal resmi UWKS.</p><div class="values"><span>📖 BELAJAR</span><span>👥 BERKOLABORASI</span><span>🏆 BERPRESTASI</span></div></section>
   <footer class="footer"><strong>FT THE FUTURE!</strong><br><strong><span>BELONGS TO THE BEST</span></strong><small>FAKULTAS TEKNIK • UWKS SURABAYA</small></footer>
 </main>
@@ -313,6 +365,195 @@ window.setInterval(displayRandomQuote, 3000);
     if (!document.hidden && music.paused && button.classList.contains('is-playing')) {
       startMusic();
     }
+  });
+})();
+</script>
+
+
+<script>
+'use strict';
+
+/* UWKS: agenda akademik harian dari Google Sheets
+   Sheet: Agenda Harian
+   Kolom A: Tanggal | Kolom B: Minggu Ke | Kolom C: Keterangan
+*/
+(function setupUWKSAgenda(){
+  const SPREADSHEET_ID = '1FjpTNKxmNbQjq9mw4UYQNVEIhoWF7pRtAqK-zbQuQPM';
+  const SHEET_NAME = 'Agenda Harian';
+  const TIMEZONE = 'Asia/Jakarta';
+  const REFRESH_INTERVAL = 10 * 1000;
+
+  const contentElement = document.getElementById('activityContent');
+  const dateElement = document.getElementById('activityDate');
+
+  if (!contentElement || !dateElement) return;
+
+  function getTodayKey(){
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: TIMEZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date());
+
+    const values = {};
+    parts.forEach(part => {
+      if (part.type !== 'literal') values[part.type] = part.value;
+    });
+
+    return values.year + '-' + values.month + '-' + values.day;
+  }
+
+  function parseSheetDate(value){
+    if (value === null || value === undefined || value === '') return '';
+
+    const text = String(value).trim();
+
+    // Format tanggal Google Visualization: Date(2026,11,11)
+    const gviz = text.match(/Date\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/i);
+    if (gviz){
+      const year = Number(gviz[1]);
+      const month = Number(gviz[2]) + 1;
+      const day = Number(gviz[3]);
+      return year + '-' + String(month).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+    }
+
+    // Format ISO: 2026-12-11 atau 2026-12-11T00:00:00
+    const iso = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (iso){
+      return iso[1] + '-' + String(iso[2]).padStart(2,'0') + '-' + String(iso[3]).padStart(2,'0');
+    }
+
+    // Format umum: 11/12/2026 atau 11-12-2026 (tanggal/bulan/tahun)
+    const local = text.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+    if (local){
+      return local[3] + '-' + String(local[2]).padStart(2,'0') + '-' + String(local[1]).padStart(2,'0');
+    }
+
+    return '';
+  }
+
+  function showAgenda(description, todayKey){
+    contentElement.replaceChildren();
+
+    const entries = String(description || '')
+      .split(';')
+      .map(item => item.trim())
+      .filter(Boolean);
+
+    if (entries.length === 0){
+      const empty = document.createElement('div');
+      empty.className = 'activity-item';
+      empty.textContent = 'Tidak ada agenda akademik hari ini';
+      contentElement.appendChild(empty);
+    } else {
+      entries.forEach(entry => {
+        const item = document.createElement('div');
+        item.className = 'activity-item';
+        item.textContent = entry;
+        contentElement.appendChild(item);
+      });
+    }
+
+    const dateParts = todayKey.split('-');
+    const date = new Date(Date.UTC(
+      Number(dateParts[0]),
+      Number(dateParts[1]) - 1,
+      Number(dateParts[2])
+    ));
+
+    const formatted = new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    }).format(date);
+
+    dateElement.textContent = formatted.toUpperCase();
+  }
+
+  function showAgendaError(message){
+    contentElement.textContent = message;
+    dateElement.textContent = 'KALENDER AKADEMIK UWKS';
+  }
+
+  // Callback global yang dipanggil oleh respons JSONP Google Sheets.
+  window.uwksAgendaCallback = function(response){
+    try{
+      if (!response || !response.table || !Array.isArray(response.table.rows)){
+        throw new Error('Format data Google Sheets tidak sesuai.');
+      }
+
+      const todayKey = getTodayKey();
+      const rows = response.table.rows;
+      let found = false;
+
+      for (const row of rows){
+        const cells = row.c || [];
+
+        // Query memilih kolom A dan C, sehingga hasilnya berada di indeks 0 dan 1.
+        const dateValue = cells[0] ? cells[0].v : null;
+        const descriptionValue = cells[1] ? cells[1].v : '';
+
+        if (parseSheetDate(dateValue) === todayKey){
+          showAgenda(descriptionValue || '', todayKey);
+          found = true;
+          break;
+        }
+      }
+
+      if (!found){
+        showAgenda('Tidak ada agenda akademik hari ini.', todayKey);
+      }
+    } catch(error){
+      console.error('UWKS agenda:', error);
+      showAgendaError('Data agenda belum dapat dibaca.');
+    }
+  };
+
+  function loadAgenda(){
+    const oldScript = document.getElementById('uwksAgendaJsonp');
+    if (oldScript) oldScript.remove();
+
+    const url = new URL(
+      'https://docs.google.com/spreadsheets/d/' +
+      SPREADSHEET_ID +
+      '/gviz/tq'
+    );
+
+    url.searchParams.set('sheet', SHEET_NAME);
+    url.searchParams.set('tq', 'select A,C');
+    url.searchParams.set('tqx', 'out:json;responseHandler:uwksAgendaCallback');
+    url.searchParams.set('_', String(Date.now()));
+
+    const script = document.createElement('script');
+    script.id = 'uwksAgendaJsonp';
+    script.src = url.toString();
+
+    script.onerror = function(){
+      showAgendaError('Koneksi ke Google Sheets gagal. Periksa akses berbagi data.');
+      script.remove();
+    };
+
+    document.body.appendChild(script);
+  }
+
+  loadAgenda();
+  window.setInterval(loadAgenda, REFRESH_INTERVAL);
+
+  // Jika tanggal WIB berubah melewati tengah malam, agenda langsung diperbarui.
+  let previousDate = getTodayKey();
+  window.setInterval(function(){
+    const currentDate = getTodayKey();
+    if (currentDate !== previousDate){
+      previousDate = currentDate;
+      loadAgenda();
+    }
+  }, 30000);
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) loadAgenda();
   });
 })();
 </script>
