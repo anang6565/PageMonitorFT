@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b4770">
-<title>Struktur Organisasi FT UWKS - 3D</title>
+<title>Struktur Pimpinan, Visi dan Misi FT UWKS</title>
 <style>
 :root{
   --navy:#082f55; --blue:#0c527d; --blue2:#16739a;
@@ -59,7 +59,8 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 .connectors path{
   fill:none;stroke:#8bcfd9;stroke-width:5;stroke-linecap:round;
   stroke-dasharray:9 10;filter:drop-shadow(0 2px 2px rgba(8,47,85,.12));
-  stroke-dashoffset:400;animation:drawLine 1.5s 1s ease forwards;
+  stroke-dashoffset:400;
+  animation:drawLine 1.5s 1s ease forwards, flowDash 2.2s 2.6s linear infinite;
 }
 .leader-area{z-index:2;display:flex;justify-content:center;width:100%;margin-bottom:clamp(35px,6vh,65px)}
 .deputies{
@@ -216,6 +217,8 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes personEnter{to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes drawLine{to{stroke-dashoffset:0}}
+@keyframes flowDash{from{stroke-dashoffset:0}to{stroke-dashoffset:-76}}
+.flow-dot{fill:#f2c500;stroke:#fff;stroke-width:3;filter:drop-shadow(0 1px 3px rgba(8,47,85,.3))}
 @media (orientation:portrait){
  .stage{justify-content:center}
  .leader-area{margin-bottom:clamp(34px,5.5vh,60px)}
@@ -247,6 +250,117 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
  .person.deputy .name{font-size:clamp(9px,2.8vw,13px)}
  .person.deputy .role{font-size:clamp(8px,2.3vw,11px);letter-spacing:0}
 }
+
+/* Vision and mission panel, designed for a portrait information display. */
+.vision-mission{
+  width:100%;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(7px,1.15vh,12px);
+  margin:clamp(4px,.8vh,9px) 0 clamp(6px,1vh,11px);
+  animation:fadeUp .8s .65s both;
+}
+.vision-mission h2{
+  margin:0 0 5px;
+  color:var(--navy);
+  font-size:clamp(11px,1.65vh,17px);
+  line-height:1;
+  font-weight:900;
+  letter-spacing:1.1px;
+}
+.vision-quote{
+  margin:0;
+  padding:clamp(7px,1.1vh,12px) clamp(9px,1.5vw,16px);
+  border-left:4px solid var(--gold);
+  border-radius:8px;
+  background:rgba(255,255,255,.78);
+  color:#29465e;
+  font-size:clamp(9px,1.35vh,14px);
+  line-height:1.3;
+  font-style:italic;
+  font-weight:700;
+  box-shadow:0 3px 10px rgba(8,47,85,.06);
+}
+.mission-list{
+  list-style:none;
+  counter-reset:mission;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:clamp(3px,.55vh,6px);
+  margin:0;
+  padding:0;
+}
+.mission-list li{
+  counter-increment:mission;
+  display:grid;
+  grid-template-columns:clamp(17px,2.5vh,24px) 1fr;
+  gap:6px;
+  align-items:start;
+  color:#29465e;
+  font-size:clamp(8px,1.15vh,12px);
+  line-height:1.22;
+  font-weight:600;
+}
+.mission-list li:before{
+  content:counter(mission) ".";
+  color:#b18a00;
+  font-weight:900;
+  text-align:right;
+}
+
+/* Keep the org chart compact so all five mission points remain visible. */
+@media (orientation:portrait){
+  .screen{padding:clamp(7px,1.3vh,13px) clamp(9px,2.2vw,18px) 8px}
+  .header{padding-bottom:clamp(5px,.9vh,9px);border-bottom-width:3px}
+  .header img{width:clamp(35px,5.5vh,56px);height:clamp(35px,5.5vh,56px)}
+  .brand .uwks{font-size:clamp(20px,3.2vh,31px)}
+  .brand .faculty{font-size:clamp(10px,1.55vh,15px);margin-top:3px}
+  .brand .university{font-size:clamp(6px,.85vh,9px);margin-top:2px}
+  .heading{margin-top:clamp(6px,1vh,10px)}
+  .pill{padding:5px 15px;font-size:clamp(8px,1.05vh,11px)}
+  h1{font-size:clamp(17px,2.45vh,25px);margin:8px 0 3px}
+  .sub{font-size:clamp(7px,.9vh,9px);letter-spacing:1.4px}
+  .stage{flex:0 0 auto;padding:clamp(5px,.8vh,8px) 0;justify-content:flex-start}
+  .leader-area{margin-bottom:clamp(8px,1.5vh,15px)}
+  .leader .photo{width:clamp(66px,10vh,102px);height:clamp(66px,10vh,102px)}
+  .photo{width:clamp(53px,7.8vh,80px);height:clamp(53px,7.8vh,80px);padding:3px}
+  .leader .platform{height:clamp(35px,5.4vh,55px);width:110%}
+  .platform{height:clamp(27px,4vh,42px)}
+  .leader .caption{padding:6px 5px 7px}
+  .leader .role{font-size:clamp(7px,.9vh,9px);margin-bottom:3px}
+  .leader .name{font-size:clamp(9px,1.25vh,13px)}
+  .leader .degree{font-size:clamp(6px,.75vh,8px);margin-top:2px}
+  .level-label{font-size:clamp(6px,.78vh,8px);margin:clamp(4px,.65vh,7px) 0}
+  .deputies{gap:clamp(3px,.8vw,8px)}
+  .person.deputy .photo{width:clamp(49px,7.3vh,74px);height:clamp(49px,7.3vh,74px)}
+  .person.deputy .platform{height:clamp(25px,3.8vh,39px)}
+  .person.deputy .caption{
+    min-height:clamp(69px,9.8vh,100px);
+    grid-template-rows:2.3em 2.4em 1.2em;
+    gap:2px;
+    padding:5px 3px;
+    border-radius:8px;
+  }
+  .person.deputy .role{font-size:clamp(6px,.78vh,8px);line-height:1.08;letter-spacing:.2px}
+  .person.deputy .name{font-size:clamp(7px,.92vh,9px);line-height:1.1}
+  .person.deputy .degree{font-size:clamp(6px,.7vh,7px)}
+  .vision-mission{gap:clamp(5px,.75vh,8px);margin:3px 0 5px}
+  .vision-mission h2{font-size:clamp(10px,1.3vh,13px);margin-bottom:4px}
+  .vision-quote{font-size:clamp(8px,1.02vh,10px);padding:6px 8px;line-height:1.22}
+  .mission-list{gap:clamp(2px,.35vh,4px)}
+  .mission-list li{font-size:clamp(7px,.91vh,9px);line-height:1.17;grid-template-columns:15px 1fr;gap:4px}
+  .footer{padding-top:4px}
+  .footer-line-one{font-size:clamp(12px,1.8vh,18px)}
+  .footer-line-two{font-size:clamp(11px,1.65vh,16px)}
+  .footer-university{font-size:clamp(5px,.65vh,7px);margin-top:2px}
+}
+@media(max-height:700px) and (orientation:portrait){
+  .vision-mission{gap:4px}
+  .mission-list{gap:2px}
+  .mission-list li{font-size:7px}
+  .person.deputy .caption{min-height:65px}
+}
+
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
@@ -272,6 +386,15 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   <section class="stage" aria-label="Hierarki pimpinan Fakultas Teknik UWKS">
     <svg class="connectors" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true">
       <path d="M450 190 L450 345 M450 345 L160 485 M450 345 L450 485 M450 345 L740 485"/>
+      <circle class="flow-dot" r="8">
+        <animateMotion dur="2.4s" begin="2.2s" repeatCount="indefinite" path="M450 345 L160 485"/>
+      </circle>
+      <circle class="flow-dot" r="8">
+        <animateMotion dur="2.4s" begin="2.6s" repeatCount="indefinite" path="M450 345 L450 485"/>
+      </circle>
+      <circle class="flow-dot" r="8">
+        <animateMotion dur="2.4s" begin="3s" repeatCount="indefinite" path="M450 345 L740 485"/>
+      </circle>
     </svg>
 
     <div class="leader-area">
@@ -326,6 +449,24 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
           <div class="degree">Wakil Dekan III</div>
         </div>
       </article>
+    </div>
+  </section>
+
+
+  <section class="vision-mission" aria-label="Visi dan Misi Fakultas Teknik UWKS">
+    <div class="vision-block">
+      <h2>VISI</h2>
+      <p class="vision-quote">“Menjadi Fakultas Teknik unggulan yang adaptif digital, unggul tridarma, berwawasan lingkungan, dan beretika profesi pada 2030”</p>
+    </div>
+    <div class="mission-block">
+      <h2>MISI</h2>
+      <ol class="mission-list">
+        <li>Membangun tata kelola fakultas yang agile, transparan, dan berbasis teknologi informasi untuk mendukung good governance.</li>
+        <li>Menyelenggarakan pendidikan teknik berbasis digital, industri 4.0, dan pembelajaran inovatif yang berpusat pada mahasiswa.</li>
+        <li>Mendorong penelitian kolaboratif yang berorientasi pada solusi teknologi dan produk inovatif tepat guna.</li>
+        <li>Memperluas pengabdian kepada masyarakat berbasis teknologi digital untuk meningkatkan daya guna lokal.</li>
+        <li>Mengembangkan SDM yang tidak hanya profesional dan beretika, tetapi juga melek digital dan berjiwa wirausaha berbasis lingkungan.</li>
+      </ol>
     </div>
   </section>
 
