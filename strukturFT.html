@@ -364,6 +364,95 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* FINAL LARGE-PORTRAIT LAYOUT: optimized for Hisense 1080 x 1920 signage */
+@media (orientation:portrait) and (min-width:700px) and (min-height:1000px){
+  html,body{width:100%;min-height:100%;margin:0}
+  body{min-height:100dvh}
+  .screen{
+    width:100%;
+    max-width:1080px;
+    min-height:100dvh;
+    margin:0 auto;
+    padding:28px 34px 20px;
+    display:flex;
+    flex-direction:column;
+  }
+  .header{gap:22px;padding-bottom:18px;border-bottom-width:5px}
+  .header img{width:82px;height:82px}
+  .brand .uwks{font-size:46px}
+  .brand .faculty{font-size:23px;margin-top:6px}
+  .brand .university{font-size:12px;margin-top:5px}
+  .heading{margin:22px 0 0}
+  .pill{padding:10px 28px;font-size:16px;letter-spacing:1.8px}
+  h1{font-size:38px;margin:15px 0 5px}
+  .sub{font-size:13px;letter-spacing:2.5px}
+
+  .stage{
+    flex:0 0 auto;
+    min-height:0;
+    padding:28px 0 22px;
+    justify-content:flex-start;
+  }
+  .connectors{inset:16% 5% 9%;width:90%;height:75%}
+  .connectors path{stroke-width:6;stroke-dasharray:12 12}
+  .leader-area{margin-bottom:48px}
+  .person.leader{width:min(76%,700px)}
+  .leader .photo{width:166px;height:166px;padding:6px;margin-bottom:-20px}
+  .leader .platform{width:112%;height:78px}
+  .leader .caption{margin-top:-5px;padding:14px 18px 15px;border-radius:15px}
+  .leader .role{font-size:15px;margin-bottom:6px}
+  .leader .name{font-size:23px;letter-spacing:0}
+  .leader .degree{font-size:13px;margin-top:5px}
+  .level-label{font-size:13px;letter-spacing:2.5px;margin:14px 0 18px}
+  .deputies{gap:18px;align-items:end}
+  .person.deputy .photo{width:116px;height:116px;padding:5px;margin-bottom:-16px}
+  .person.deputy .platform{height:54px}
+  .person.deputy .caption{
+    min-height:164px;
+    grid-template-rows:2.5em 2.5em 1.5em;
+    gap:7px;
+    padding:13px 10px 14px;
+    border-radius:13px;
+  }
+  .person.deputy .role{font-size:14px;line-height:1.16}
+  .person.deputy .name{font-size:16px;line-height:1.18}
+  .person.deputy .degree{font-size:12px}
+
+  .vision-mission{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+    margin:10px 0 18px;
+  }
+  .vision-mission h2{font-size:25px;margin:0 0 10px;letter-spacing:1.5px}
+  .vision-quote{
+    padding:20px 24px;
+    border-left-width:7px;
+    border-radius:12px;
+    font-size:23px;
+    line-height:1.38;
+  }
+  .mission-list{gap:12px}
+  .mission-list li{
+    grid-template-columns:32px 1fr;
+    gap:12px;
+    font-size:19px;
+    line-height:1.35;
+  }
+  .footer{padding:14px 0 4px;margin-top:auto}
+  .footer-line-one{font-size:27px}
+  .footer-line-two{font-size:24px}
+  .footer-university{font-size:10px;margin-top:5px}
+}
+
+/* Smaller portrait screens retain the same hierarchy without clipping. */
+@media (orientation:portrait) and (max-width:699px){
+  .screen{width:100%;max-width:none}
+  .stage{flex:0 0 auto}
+  .vision-mission{margin-top:10px}
+}
+
 </style>
 </head>
 <body>
