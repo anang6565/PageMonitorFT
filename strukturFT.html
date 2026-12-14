@@ -57,10 +57,15 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   position:absolute;inset:12% 5% 12%;width:90%;height:76%;z-index:0;overflow:visible;
 }
 .connectors path{
-  fill:none;stroke:#8bcfd9;stroke-width:5;stroke-linecap:round;
-  stroke-dasharray:9 10;filter:drop-shadow(0 2px 2px rgba(8,47,85,.12));
-  stroke-dashoffset:400;
-  animation:drawLine 1.5s 1s ease forwards, flowDash 2.2s 2.6s linear infinite;
+   fill:none;
+   stroke:#258BCB;
+   stroke-width:6;
+   stroke-linecap:round;
+   stroke-linejoin:round;
+   stroke-dasharray:12 11;
+   filter:drop-shadow(0 2px 3px rgba(8,47,85,.20));
+   stroke-dashoffset:1200;
+   animation:drawLine 1.8s 1s ease forwards, flowDash 2.2s 2.8s linear infinite;
 }
 .leader-area{z-index:2;display:flex;justify-content:center;width:100%;margin-bottom:clamp(35px,6vh,65px)}
 .deputies{
@@ -218,7 +223,7 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 @keyframes personEnter{to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes drawLine{to{stroke-dashoffset:0}}
 @keyframes flowDash{from{stroke-dashoffset:0}to{stroke-dashoffset:-76}}
-.flow-dot{fill:#f2c500;stroke:#fff;stroke-width:3;filter:drop-shadow(0 1px 3px rgba(8,47,85,.3))}
+.flow-dot{fill:#45B8E8;stroke:#fff;stroke-width:3;filter:drop-shadow(0 1px 4px rgba(8,47,85,.35))}
 @media (orientation:portrait){
  .stage{justify-content:center}
  .leader-area{margin-bottom:clamp(34px,5.5vh,60px)}
@@ -642,17 +647,20 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 
   <section class="stage" aria-label="Hierarki pimpinan Fakultas Teknik UWKS">
     <svg class="connectors" viewBox="0 0 900 700" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M450 190 L450 345 M450 345 L160 485 M450 345 L450 485 M450 345 L740 485"/>
-      <circle class="flow-dot" r="8">
-        <animateMotion dur="2.4s" begin="2.2s" repeatCount="indefinite" path="M450 345 L160 485"/>
-      </circle>
-      <circle class="flow-dot" r="8">
-        <animateMotion dur="2.4s" begin="2.6s" repeatCount="indefinite" path="M450 345 L450 485"/>
-      </circle>
-      <circle class="flow-dot" r="8">
-        <animateMotion dur="2.4s" begin="3s" repeatCount="indefinite" path="M450 345 L740 485"/>
-      </circle>
-    </svg>
+       <!-- Jalur hierarki: Dekan turun ke satu garis utama, lalu bercabang ke tiga Wakil Dekan. -->
+       <path d="M450 145 V250 H160 V455 M450 250 V455 M450 250 H740 V455"/>
+
+       <!-- Titik cahaya bergerak dari Dekan melalui jalur masing-masing Wakil Dekan. -->
+       <circle class="flow-dot" r="8">
+         <animateMotion dur="3.2s" begin="2.2s" repeatCount="indefinite" path="M450 145 V250 H160 V455"/>
+       </circle>
+       <circle class="flow-dot" r="8">
+         <animateMotion dur="2.8s" begin="2.6s" repeatCount="indefinite" path="M450 145 V455"/>
+       </circle>
+       <circle class="flow-dot" r="8">
+         <animateMotion dur="3.2s" begin="3s" repeatCount="indefinite" path="M450 145 V250 H740 V455"/>
+       </circle>
+     </svg>
 
     <div class="leader-area">
       <article class="person leader">
