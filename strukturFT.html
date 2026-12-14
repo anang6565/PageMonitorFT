@@ -626,6 +626,31 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   .footer-university { font-size:10px; margin-top:5px; }
 }
 
+
+
+/* TEKNO WALKER — aset berada di animasi/assets/tekno-walk.gif */
+#tekno-walker{
+  position:fixed;
+  left:0;
+  bottom:8px;
+  width:clamp(68px,8vw,118px);
+  height:auto;
+  z-index:9999;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-drag:none;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.22));
+  animation:teknoWalkAcross 18s linear infinite;
+  will-change:transform;
+}
+@keyframes teknoWalkAcross{
+  0%   { transform:translateX(-115%); }
+  100% { transform:translateX(calc(100vw + 115%)); }
+}
+@media(prefers-reduced-motion:reduce){
+  #tekno-walker{animation:none;left:12px;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -743,5 +768,15 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
     </div>
   </footer>
 </main>
+
+<!-- Tekno berjalan otomatis di bagian bawah layar.
+     Pastikan file GIF tersedia pada: animasi/assets/tekno-walk.gif -->
+<img
+  id="tekno-walker"
+  src="animasi/assets/tekno-walk.gif"
+  alt=""
+  aria-hidden="true"
+>
+
 </body>
 </html>
