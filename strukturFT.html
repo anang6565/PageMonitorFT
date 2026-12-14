@@ -789,5 +789,53 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   aria-hidden="true"
 >
 
+<!-- Audio pembuka: diputar satu kali, tanpa loop. -->
+<audio id="tekno-intro-audio" preload="auto" playsinline>
+  <source src="./images/poppendek.mp4" type="video/mp4">
+</audio>
+<script>
+(() => {
+  const audio = document.getElementById('tekno-intro-audio');
+  if (!audio) return;
+
+  audio.loop = false;
+  audio.currentTime = 0;
+
+  let started = false;
+  const startOnce = () => {
+    if (started) return;
+    started = true;
+    audio.currentTime = 0;
+    const playRequest = audio.play();
+    if (playRequest && typeof playRequest.catch === 'function') {
+      playRequest.catch(() => {
+        // Browser dapat memblokir autoplay bersuara. Coba sekali lagi
+        // setelah interaksi pertama pengunjung.
+        started = false;
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startOnce, { once: true });
+  } else {
+    startOnce();
+  }
+
+  const resumeAfterInteraction = () => {
+    if (started) return;
+    startOnce();
+    if (started) {
+      window.removeEventListener('pointerdown', resumeAfterInteraction);
+      window.removeEventListener('keydown', resumeAfterInteraction);
+      window.removeEventListener('touchstart', resumeAfterInteraction);
+    }
+  };
+  window.addEventListener('pointerdown', resumeAfterInteraction, { once: true });
+  window.addEventListener('keydown', resumeAfterInteraction, { once: true });
+  window.addEventListener('touchstart', resumeAfterInteraction, { once: true, passive: true });
+})();
+</script>
+
 </body>
 </html>
