@@ -628,24 +628,35 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 
 
 
-/* TEKNO WALKER — aset berada di ./images/tekno-walk.gif */
+/* TEKNO WALKER — overlay bebas di atas seluruh konten halaman.
+   Aset: ./images/tekno-walk.gif */
 #tekno-walker{
   position:fixed;
   left:0;
-  bottom:8px;
-  width:clamp(68px,8vw,118px);
+  bottom:0;
+  width:clamp(190px,30vw,420px);
+  max-height:48vh;
   height:auto;
-  z-index:9999;
+  object-fit:contain;
+  object-position:center bottom;
+  z-index:2147483647;
   pointer-events:none;
   user-select:none;
   -webkit-user-drag:none;
-  filter:drop-shadow(0 3px 5px rgba(0,0,0,.22));
+  filter:drop-shadow(0 5px 9px rgba(0,0,0,.28));
   animation:teknoWalkAcross 18s linear infinite;
   will-change:transform;
 }
 @keyframes teknoWalkAcross{
   0%   { transform:translateX(-115%); }
   100% { transform:translateX(calc(100vw + 115%)); }
+}
+/* Pada layar kecil tetap besar, tetapi tidak mendominasi seluruh halaman. */
+@media(max-width:600px){
+  #tekno-walker{
+    width:clamp(150px,38vw,230px);
+    max-height:38vh;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   #tekno-walker{animation:none;left:12px;transform:none}
