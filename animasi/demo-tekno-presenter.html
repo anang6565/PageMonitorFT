@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tekno Presenter FT UWKS - Demo</title>
+<style>
+:root{--navy:#123b63;--gold:#f4c943;--panel:#f7fbff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#edf4f7;color:var(--navy)}
+.demo{min-height:100vh;position:relative;overflow:hidden;padding:24px 24px 190px;background:linear-gradient(180deg,#f9fcff,#eaf3f7)}
+.demo h1{text-align:center;margin:8px 0 24px;font-size:clamp(22px,3vw,34px)}
+.org{max-width:900px;margin:auto;text-align:center}.dean{display:inline-block;background:var(--navy);color:#fff;border:3px solid var(--gold);border-radius:12px;padding:16px 26px;min-width:280px;box-shadow:0 5px 18px #123b6330}
+.deputies{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px auto}.person{background:#fff;border:2px solid #b8d1df;border-radius:12px;padding:16px 10px;min-height:115px;box-shadow:0 4px 14px #123b6314;transition:.35s}.person strong{display:block;margin-bottom:8px}.person small{line-height:1.45}.person.active{border:3px solid var(--gold);box-shadow:0 0 0 5px #f4c94355,0 8px 24px #123b6330;transform:translateY(-5px)}
+.visimisi{max-width:900px;margin:18px auto;background:#fff;border:1px solid #bfd5e0;border-radius:12px;padding:20px;min-height:170px}
+.presenter-stage{position:fixed;left:0;right:0;bottom:0;height:190px;pointer-events:none;z-index:10;background:linear-gradient(0deg,#dcebf3ee,transparent)}
+#tekno{position:absolute;bottom:0;left:0;width:145px;height:175px;object-fit:contain;transform:translateX(0);transition:left 1.1s ease-in-out;filter:drop-shadow(0 5px 5px #0002)}
+#bubble{position:absolute;bottom:125px;left:150px;max-width:min(520px,65vw);background:#fff;border:2px solid var(--gold);border-radius:16px;padding:12px 16px;color:var(--navy);font-weight:700;box-shadow:0 4px 18px #123b6330;opacity:0;transition:opacity .2s}
+#bubble:after{content:"";position:absolute;left:22px;bottom:-10px;width:16px;height:16px;background:#fff;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+#status{position:absolute;right:18px;bottom:16px;font-size:12px;color:#234e70;background:#ffffffbd;padding:6px 10px;border-radius:20px}
+@keyframes walkAcross{0%{left:-160px}22%{left:18%}42%{left:39%}65%{left:62%}88%{left:78%}100%{left:calc(100% - 150px)}}
+@media(max-width:650px){.demo{padding:14px 10px 160px}.deputies{gap:6px}.person{padding:10px 5px;font-size:12px}.person small{font-size:10px}#tekno{width:110px;height:140px}.presenter-stage{height:150px}#bubble{left:110px;bottom:105px;max-width:65vw;font-size:12px}}
+</style></head><body>
+<main class="demo"><h1>STRUKTUR PIMPINAN FAKULTAS TEKNIK UWKS</h1>
+<section class="org"><div class="dean person" id="dean"><strong>DEKAN</strong>Dr. Ir. Anang Kukuh Adisusilo, S.T., M.T.</div>
+<div class="deputies">
+<div class="person" id="wd1"><strong>WAKIL DEKAN AKADEMIK</strong><small>Ir. Tri Rahayuningtyas, M.A.</small></div>
+<div class="person" id="wd2"><strong>WAKIL DEKAN BIDANG ADMINISTRASI UMUM</strong><small>Emmy Wahyuningtyas, S.Kom., M.MT.</small></div>
+<div class="person" id="wd3"><strong>WAKIL DEKAN BIDANG KEMAHASISWAAN</strong><small>Akbar Bayu Kresno Susanto, S.T., M.T.</small></div>
+</div></section>
+<section class="visimisi"><strong>VISI & MISI</strong><p>Bagian visi dan misi dari halaman struktur organisasi asli tetap dipertahankan saat integrasi.</p></section>
+<div class="presenter-stage"><div id="bubble" aria-live="polite"></div><img id="tekno" src="tekno-walk.gif" alt="Tekno, presenter Fakultas Teknik UWKS"><span id="status">Demo animasi presenter</span></div>
+</main>
+<script>
+// Demo controller. Replace narration.mp3 with final voiceover when supplied.
+const script=[
+ {t:0,d:5,id:null,x:'8%',text:'Halo, teman-teman! Saya Tekno. Yuk, kita kenali jajaran pimpinan Fakultas Teknik UWKS!'},
+ {t:5,d:7,id:'dean',x:'24%',text:'Fakultas Teknik dipimpin oleh Dekan, Dr. Ir. Anang Kukuh Adisusilo, S.T., M.T.'},
+ {t:12,d:6,id:'wd1',x:'42%',text:'Bidang Akademik dijalankan oleh Ir. Tri Rahayuningtyas, M.A.'},
+ {t:18,d:7,id:'wd2',x:'60%',text:'Bidang Administrasi Umum dijalankan oleh Emmy Wahyuningtyas, S.Kom., M.MT.'},
+ {t:25,d:7,id:'wd3',x:'76%',text:'Bidang Kemahasiswaan dijalankan oleh Akbar Bayu Kresno Susanto, S.T., M.T.'},
+ {t:32,d:6,id:null,x:'calc(100% - 150px)',text:'Itulah jajaran pimpinan Fakultas Teknik UWKS. Bersama kita wujudkan Fakultas Teknik yang unggul, inovatif, dan berprestasi!'}
+];
+const tekno=document.getElementById('tekno'),bubble=document.getElementById('bubble');let started=false;
+function runDemo(){if(started)return;started=true;const start=performance.now();function tick(now){const sec=(now-start)/1000;let s=script.findLast(v=>sec>=v.t)||script[0];tekno.style.left=s.x;bubble.textContent=s.text;bubble.style.opacity='1';document.querySelectorAll('.person').forEach(p=>p.classList.toggle('active',p.id===s.id));if(sec<38)requestAnimationFrame(tick);else{bubble.style.opacity='0';document.querySelectorAll('.person').forEach(p=>p.classList.remove('active'));}}
+ requestAnimationFrame(tick)}
+// Visual animation starts automatically. Audio autoplay can be blocked by browsers until a user gesture.
+window.addEventListener('load',runDemo);
+</script></body></html>
