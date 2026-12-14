@@ -789,7 +789,9 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   aria-hidden="true"
 >
 
-<!-- Audio pembuka: diputar satu kali, tanpa loop. -->
+<!-- Audio pembuka: mengikuti mekanisme pemutaran dari halaman kalender UWKS.
+     Putar otomatis satu kali; jika browser menolak autoplay, interaksi pertama
+     (klik/tap/keyboard) pada halaman akan memulai audio. -->
 <audio id="tekno-intro-audio" preload="auto" playsinline>
   <source src="./images/poppendek.mp4" type="video/mp4">
 </audio>
@@ -799,41 +801,68 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   if (!audio) return;
 
   audio.loop = false;
-  audio.currentTime = 0;
+  audio.autoplay = true;
+  audio.preload = 'auto';
 
   let started = false;
-  const startOnce = () => {
-    if (started) return;
-    started = true;
-    audio.currentTime = 0;
-    const playRequest = audio.play();
-    if (playRequest && typeof playRequest.catch === 'function') {
-      playRequest.catch(() => {
-        // Browser dapat memblokir autoplay bersuara. Coba sekali lagi
-        // setelah interaksi pertama pengunjung.
-        started = false;
-      });
-    }
-  };
+  let ended = false;
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startOnce, { once: true });
-  } else {
-    startOnce();
+  function removeStartListeners() {
+    window.removeEventListener('pointerdown', startFromUser, true);
+    window.removeEventListener('touchstart', startFromUser, true);
+    window.removeEventListener('keydown', startFromUser, true);
   }
 
-  const resumeAfterInteraction = () => {
-    if (started) return;
-    startOnce();
-    if (started) {
-      window.removeEventListener('pointerdown', resumeAfterInteraction);
-      window.removeEventListener('keydown', resumeAfterInteraction);
-      window.removeEventListener('touchstart', resumeAfterInteraction);
+  function startAudio() {
+    if (started || ended) return;
+    const playRequest = audio.play();
+
+    if (playRequest && typeof playRequest.then === 'function') {
+      playRequest.then(() => {
+        started = true;
+        removeStartListeners();
+      }).catch((error) => {
+        // Browser menolak autoplay: tunggu interaksi pertama pengunjung.
+        console.info('Autoplay diblokir browser; menunggu interaksi pengguna.', error);
+      });
     }
-  };
-  window.addEventListener('pointerdown', resumeAfterInteraction, { once: true });
-  window.addEventListener('keydown', resumeAfterInteraction, { once: true });
-  window.addEventListener('touchstart', resumeAfterInteraction, { once: true, passive: true });
+  }
+
+  function startFromUser() {
+    if (started || ended) return;
+    startAudio();
+  }
+
+  audio.addEventListener('playing', () => {
+    started = true;
+    removeStartListeners();
+  });
+
+  audio.addEventListener('ended', () => {
+    ended = true;
+    started = false;
+    removeStartListeners();
+  }, { once: true });
+
+  audio.addEventListener('error', () => {
+    console.error('Audio tidak dapat dimuat. Periksa ./images/poppendek.mp4');
+  });
+
+  // Fallback jika autoplay bersuara ditolak browser.
+  window.addEventListener('pointerdown', startFromUser, true);
+  window.addEventListener('touchstart', startFromUser, { capture: true, passive: true });
+  window.addEventListener('keydown', startFromUser, true);
+
+  function attemptAutoplay() {
+    audio.load();
+    startAudio();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attemptAutoplay, { once: true });
+  } else {
+    attemptAutoplay();
+  }
 })();
 </script>
 
