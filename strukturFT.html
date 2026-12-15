@@ -628,13 +628,13 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 
 
 
-/* TEKNO WALKER — overlay bebas di atas seluruh konten halaman.
-   Aset: ./images/tekno-walk.gif */
+/* TEKNO WALKER — bergerak bolak-balik di seluruh lebar layar. */
 #tekno-walker{
+  --tekno-width:clamp(190px,30vw,420px);
   position:fixed;
   left:0;
   bottom:0;
-  width:clamp(190px,30vw,420px);
+  width:var(--tekno-width);
   max-height:48vh;
   height:auto;
   object-fit:contain;
@@ -644,31 +644,46 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   user-select:none;
   -webkit-user-drag:none;
   filter:drop-shadow(0 5px 9px rgba(0,0,0,.28));
-  /* Bergerak kiri -> kanan, lalu berbalik kanan -> kiri tanpa berhenti. */
   animation:
-    teknoWalkAcross 18s linear infinite alternate,
-    teknoFaceDirection 36s steps(1, end) infinite;
-  will-change:transform;
+    teknoMove 18s linear infinite alternate,
+    teknoTurn 36s steps(1,end) infinite;
+  will-change:left,transform;
 }
-@keyframes teknoWalkAcross{
-  0%   { transform:translateX(-115%); }
-  100% { transform:translateX(calc(100vw + 115%)); }
+@keyframes teknoMove{
+  from{left:0;}
+  to{left:calc(100vw - var(--tekno-width));}
 }
-/* Saat perjalanan pulang, balikkan karakter agar tetap menghadap arah gerak. */
-@keyframes teknoFaceDirection{
-  0%, 49.99% { scale:1 1; }
-  50%, 100%  { scale:-1 1; }
+/* Hadap kanan saat pergi, hadap kiri saat kembali. */
+@keyframes teknoTurn{
+  0%,49.99%{transform:scaleX(1);}
+  50%,100%{transform:scaleX(-1);}
 }
-/* Pada layar kecil tetap besar, tetapi tidak mendominasi seluruh halaman. */
 @media(max-width:600px){
   #tekno-walker{
-    width:clamp(150px,38vw,230px);
+    --tekno-width:clamp(150px,38vw,230px);
     max-height:38vh;
   }
 }
 @media(prefers-reduced-motion:reduce){
   #tekno-walker{animation:none;left:12px;transform:none}
 }
+
+/* Tombol suara hanya sebagai cadangan jika browser menolak autoplay bersuara. */
+#tekno-audio-enable{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:2147483646;
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:999px;
+  padding:10px 16px;
+  color:#fff;
+  background:#082f55;
+  font:700 14px Arial,Helvetica,sans-serif;
+  box-shadow:0 3px 12px rgba(0,0,0,.25);
+  cursor:pointer;
+}
+#tekno-audio-enable[hidden]{display:none!important;}
 
 </style>
 </head>
@@ -789,7 +804,7 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 </main>
 
 <!-- Tekno berjalan otomatis di bagian bawah layar.
-     Pastikan file GIF tersedia pada: ./images/tekno-walk.gif -->
+     Pastikan file GIF tersedia pada: ./images/tekno_walk.gif -->
 <img
   id="tekno-walker"
   src="./images/tekno-walk.gif"
@@ -800,70 +815,75 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
 <!-- Audio pembuka: mengikuti mekanisme pemutaran dari halaman kalender UWKS.
      Putar otomatis satu kali; jika browser menolak autoplay, interaksi pertama
      (klik/tap/keyboard) pada halaman akan memulai audio. -->
-<audio id="tekno-intro-audio" preload="auto" playsinline>
+<button id="tekno-audio-enable" type="button">▶ Aktifkan suara</button>\n<audio id="tekno-intro-audio" preload="auto" playsinline>
   <source src="./images/poppendek.mp4" type="video/mp4">
 </audio>
 <script>
 (() => {
   const audio = document.getElementById('tekno-intro-audio');
+  const button = document.getElementById('tekno-audio-enable');
   if (!audio) return;
 
   audio.loop = false;
-  audio.autoplay = true;
   audio.preload = 'auto';
 
-  let started = false;
-  let ended = false;
+  let hasStarted = false;
 
-  function removeStartListeners() {
-    window.removeEventListener('pointerdown', startFromUser, true);
-    window.removeEventListener('touchstart', startFromUser, true);
-    window.removeEventListener('keydown', startFromUser, true);
+  function hideButton() {
+    if (button) button.hidden = true;
   }
 
-  function startAudio() {
-    if (started || ended) return;
-    const playRequest = audio.play();
-
-    if (playRequest && typeof playRequest.then === 'function') {
-      playRequest.then(() => {
-        started = true;
-        removeStartListeners();
-      }).catch((error) => {
-        // Browser menolak autoplay: tunggu interaksi pertama pengunjung.
-        console.info('Autoplay diblokir browser; menunggu interaksi pengguna.', error);
+  function tryPlay() {
+    if (hasStarted || audio.ended) return;
+    const result = audio.play();
+    if (result && typeof result.then === 'function') {
+      result.then(() => {
+        hasStarted = true;
+        hideButton();
+      }).catch(() => {
+        // Autoplay bersuara dapat diblokir oleh kebijakan browser/perangkat.
+        if (button) button.hidden = false;
       });
     }
   }
 
-  function startFromUser() {
-    if (started || ended) return;
-    startAudio();
-  }
-
   audio.addEventListener('playing', () => {
-    started = true;
-    removeStartListeners();
+    hasStarted = true;
+    hideButton();
   });
 
   audio.addEventListener('ended', () => {
-    ended = true;
-    started = false;
-    removeStartListeners();
+    hasStarted = true;
+    hideButton();
   }, { once: true });
 
   audio.addEventListener('error', () => {
-    console.error('Audio tidak dapat dimuat. Periksa ./images/poppendek.mp4');
+    if (button) {
+      button.hidden = false;
+      button.textContent = 'Audio tidak dapat dimuat';
+      button.disabled = true;
+    }
+    console.error('Audio gagal dimuat. Periksa ./images/poppendek.mp4');
   });
 
-  // Fallback jika autoplay bersuara ditolak browser.
-  window.addEventListener('pointerdown', startFromUser, true);
-  window.addEventListener('touchstart', startFromUser, { capture: true, passive: true });
-  window.addEventListener('keydown', startFromUser, true);
+  if (button) {
+    button.addEventListener('click', () => {
+      if (audio.ended) return;
+      audio.play().catch((error) => console.error('Audio gagal diputar:', error));
+    });
+  }
+
+  // Interaksi pertama pada halaman juga menjadi fallback untuk perangkat sentuh/keyboard.
+  function startFromGesture() {
+    if (hasStarted || audio.ended) return;
+    tryPlay();
+  }
+  window.addEventListener('pointerdown', startFromGesture, { once: true, capture: true });
+  window.addEventListener('keydown', startFromGesture, { once: true, capture: true });
 
   function attemptAutoplay() {
     audio.load();
-    startAudio();
+    tryPlay();
   }
 
   if (document.readyState === 'loading') {
