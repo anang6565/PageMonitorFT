@@ -644,12 +644,20 @@ h1{margin:13px 0 4px;color:var(--navy);font-size:clamp(22px,3.5vh,35px);line-hei
   user-select:none;
   -webkit-user-drag:none;
   filter:drop-shadow(0 5px 9px rgba(0,0,0,.28));
-  animation:teknoWalkAcross 18s linear infinite;
+  /* Bergerak kiri -> kanan, lalu berbalik kanan -> kiri tanpa berhenti. */
+  animation:
+    teknoWalkAcross 18s linear infinite alternate,
+    teknoFaceDirection 36s steps(1, end) infinite;
   will-change:transform;
 }
 @keyframes teknoWalkAcross{
   0%   { transform:translateX(-115%); }
   100% { transform:translateX(calc(100vw + 115%)); }
+}
+/* Saat perjalanan pulang, balikkan karakter agar tetap menghadap arah gerak. */
+@keyframes teknoFaceDirection{
+  0%, 49.99% { scale:1 1; }
+  50%, 100%  { scale:-1 1; }
 }
 /* Pada layar kecil tetap besar, tetapi tidak mendominasi seluruh halaman. */
 @media(max-width:600px){
