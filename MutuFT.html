@@ -27,10 +27,12 @@ body{display:grid;place-items:center}
 .mascot.support{width:48%;height:48%;z-index:7;opacity:.94}
 .mascot.together{width:56%;height:56%}
 .mascot.walking{animation:walkBob .38s ease-in-out infinite alternate}
+.mascot.idle{animation:idleBreath 2.8s ease-in-out infinite}
 .mascot.presenting{animation:presentBob 1.8s ease-in-out infinite}
 .mascot.pointing{animation:pointGesture 1.2s ease-in-out infinite}
 .mascot.wave{animation:wave 0.7s ease-in-out 3}
 @keyframes walkBob{from{translate:0 0;rotate:-1deg}to{translate:0 -12px;rotate:1deg}}
+@keyframes idleBreath{0%,100%{translate:0 0;scale:1}50%{translate:0 -4px;scale:1.008}}
 @keyframes presentBob{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @keyframes pointGesture{0%,100%{translate:0 0;rotate:0deg}35%{translate:0 -7px;rotate:-2deg}70%{translate:0 -2px;rotate:1deg}}
 @keyframes wave{0%,100%{rotate:0deg}25%{rotate:-6deg;translate:0 -6px}75%{rotate:6deg;translate:0 -3px}}
@@ -124,7 +126,7 @@ body{display:grid;place-items:center}
   voice.play().catch(()=>{ /* Beberapa browser memerlukan interaksi awal untuk mengizinkan audio. */ });
  }
  function setCharacterMode(s){
-  [tekno,fatika].forEach(el=>{el.classList.remove("walking","presenting","pointing","wave","support","together");el.style.opacity="1"});
+  [tekno,fatika].forEach(el=>{el.classList.remove("walking","presenting","pointing","wave","support","together","idle");el.classList.add("idle");el.style.opacity="1"});
   const pos=positions[s.target]||positions.together;
   setPos(tekno,pos.t); setPos(fatika,pos.f);
   if(s.speaker==="tekno"){fatika.classList.add("support");tekno.classList.add("walking")}
@@ -145,14 +147,24 @@ body{display:grid;place-items:center}
   idx=i;const s=scenes[i];
   setCharacterMode(s);
   progress.style.width=(i/scenes.length*100)+"%";
-  playAudio(s.audio);
-  const start=Date.now();
+  const hasAudio=playAudio(s.audio);
+  const startedAt=Date.now();
   progressTimer=setInterval(()=>{
-   const pct=Math.min(100,((Date.now()-start)/s.ms)*100);
+   const pct=Math.min(100,((Date.now()-startedAt)/s.ms)*100);
    progress.style.width=((i+pct/100)/scenes.length*100)+"%";
   },100);
-  timer=setTimeout(()=>showScene((i+1)%scenes.length),s.ms);
+  let advanced=false;
+  const advance=()=>{
+   if(advanced)return;
+   advanced=true;
+   clearTimeout(timer);clearInterval(progressTimer);
+   showScene((i+1)%scenes.length);
+  };
+  voice.onended=advance;
+  voice.onerror=()=>{if(hasAudio)timer=setTimeout(advance,700);};
+  timer=setTimeout(advance,s.ms);
  }
+ // Coba putar otomatis saat halaman dimuat. Browser/perangkat dapat tetap memblokir audio tanpa interaksi pengguna.
  showScene(0);
 })();
 </script>
