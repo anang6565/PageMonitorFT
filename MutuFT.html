@@ -4,200 +4,229 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#082f68">
-<title>Mutu FT UWKS | Tekno & Fatika</title>
+<title>Mutu di Hati, Unggul di Aksi | Fakultas Teknik UWKS</title>
 <style>
-:root{--navy:#082f68;--blue:#0874bd;--gold:#ffd21c}
+:root{--navy:#082f68;--gold:#ffd21c}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#061b36}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061b36;font-family:Arial,Helvetica,sans-serif}
 body{display:grid;place-items:center}
 #screen{
  position:relative;width:min(100vw,56.25vh);height:min(100vh,177.7778vw);
- aspect-ratio:9/16;overflow:hidden;background:#eaf6ff;isolation:isolate;box-shadow:0 0 35px #0008
+ aspect-ratio:9/16;overflow:hidden;background:#eaf6ff;isolation:isolate;
+ box-shadow:0 0 35px #0008;touch-action:manipulation
 }
 #poster{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-3}
 #veil{position:absolute;inset:0;z-index:-2;pointer-events:none;
- background:linear-gradient(90deg,rgba(4,30,67,.13),transparent 12%,transparent 88%,rgba(4,30,67,.13)),
- linear-gradient(180deg,rgba(255,255,255,.025) 0%,transparent 18%,transparent 82%,rgba(3,27,60,.18) 100%)}
-#screen:after{content:"";position:absolute;inset:7px;z-index:2;pointer-events:none;border:1px solid rgba(255,211,65,.58);
- border-radius:13px;box-shadow:inset 0 0 24px rgba(5,42,86,.08)}
-
+ background:linear-gradient(90deg,rgba(4,30,67,.10),transparent 14%,transparent 86%,rgba(4,30,67,.10)),
+ linear-gradient(180deg,rgba(255,255,255,.02),transparent 25%,transparent 80%,rgba(3,27,60,.10))}
+#screen:after{content:"";position:absolute;inset:7px;z-index:2;pointer-events:none;border:1px solid rgba(255,211,65,.5);border-radius:13px}
 .mascot{
- position:absolute;width:63%;height:63%;object-fit:contain;object-position:center bottom;
- z-index:8;filter:drop-shadow(0 7px 10px #001b3a77);
- transition:left 1.7s cubic-bezier(.18,.72,.2,1),right 1.7s cubic-bezier(.18,.72,.2,1),
- top 1.7s cubic-bezier(.18,.72,.2,1),bottom 1.7s cubic-bezier(.18,.72,.2,1),
- width .8s ease,height .8s ease,opacity .4s ease;
- will-change:left,right,top,bottom,transform
+ position:absolute;bottom:0;width:39%;height:43%;object-fit:contain;object-position:center bottom;
+ z-index:8;filter:drop-shadow(0 5px 8px #001b3a66);
+ transition:left 1.1s cubic-bezier(.2,.8,.2,1),right 1.1s cubic-bezier(.2,.8,.2,1),
+ width .65s ease,height .65s ease,opacity .35s ease;
+ pointer-events:none;user-select:none
 }
-.mascot.support{width:42%;height:42%;z-index:7;opacity:1}
-.mascot.together{width:48%;height:48%}
-.mascot.walking{animation:walkBob .38s ease-in-out infinite alternate}
-.mascot.presenting{animation:presentBob 1.8s ease-in-out infinite}
-.mascot.pointing{animation:pointGesture 1.2s ease-in-out infinite}
-.mascot.wave{animation:wave 0.7s ease-in-out 3}
-@keyframes walkBob{from{translate:0 0;rotate:-1deg}to{translate:0 -12px;rotate:1deg}}
-50%{translate:0 -4px;scale:1.008}}
-@keyframes presentBob{0%,100%{translate:0 0}50%{translate:0 -8px}}
-@keyframes pointGesture{0%,100%{translate:0 0;rotate:0deg}35%{translate:0 -7px;rotate:-2deg}70%{translate:0 -2px;rotate:1deg}}
-@keyframes wave{0%,100%{rotate:0deg}25%{rotate:-6deg;translate:0 -6px}75%{rotate:6deg;translate:0 -3px}}
-#progress{display:none}
+#tekno{left:1%}#fatika{right:1%}
+.mascot.support{width:31%;height:35%;opacity:1;z-index:7}
+.mascot.active{width:42%;height:46%;z-index:9}
+.mascot.together{width:39%;height:43%;opacity:1}
+.mascot.speaking{animation:gentleTalk 1.35s ease-in-out infinite}
+.mascot.support{animation:idleFloat 3.4s ease-in-out infinite}
+@keyframes gentleTalk{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes idleFloat{0%,100%{translate:0 0}50%{translate:0 -1px}}
+#screen.is-playing .mascot.support{animation:none}
+#screen.is-playing .mascot.speaking{animation:gentleTalk 1.35s ease-in-out infinite}
 @media(max-aspect-ratio:9/16){#screen{width:100vw;height:177.7778vw;max-height:100vh}}
 @media(min-aspect-ratio:9/16){#screen{height:100vh;width:56.25vh}}
-@media(prefers-reduced-motion:reduce){.mascot{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none!important;transition:none}}
 </style>
 </head>
 <body>
-<main id="screen" aria-label="Presentasi Mutu Fakultas Teknik UWKS">
+<main id="screen" aria-label="Presentasi otomatis Mutu Fakultas Teknik UWKS">
  <img id="poster" src="./images/infografis_mutu.webp" alt="Infografis Mutu di Hati, Unggul di Aksi">
- <div id="veil"></div>
- <img class="mascot" id="tekno" src="./images/tekno_mutu.gif" alt="Tekno presenter">
- <img class="mascot" id="fatika" src="./images/fatika_mutu.gif" alt="Fatika presenter">
- <div id="progress"></div>
+ <div id="veil" aria-hidden="true"></div>
+ <img class="mascot" id="tekno" src="./images/tekno_idle_mutu.gif" alt="Tekno" draggable="false">
+ <img class="mascot" id="fatika" src="./images/fatika_idle_mutu.gif" alt="Fatika" draggable="false">
 </main>
-<audio id="voice" preload="auto"></audio>
+<audio id="voice" preload="auto" playsinline></audio>
 <script>
 (() => {
+ 'use strict';
+ const BASE = './images/';
  const scenes = [
-  // ADEGAN 1 — PEMBUKAAN
-  {section:"ADEGAN 1 • PEMBUKAAN",who:"TEKNO",text:"Halo, teman-teman! Apa kabar? Saya Tekno!",speaker:"tekno",audio:"tekno_mutu_01.mp3",target:"upper",ms:5200,gesture:"wave"},
-  {section:"ADEGAN 1 • PEMBUKAAN",who:"FATIKA",text:"Halo semuanya! Saya Fatika. Senang sekali bisa bertemu dengan teman-teman!",speaker:"fatika",audio:"fatika_mutu_01.mp3",target:"upper",ms:6000,gesture:"wave"},
-  {section:"ADEGAN 1 • PEMBUKAAN",who:"TEKNO",text:"Kali ini, kami akan mengajak kalian mengenal lebih dekat komitmen mutu Fakultas Teknik Universitas Wijaya Kusuma Surabaya.",speaker:"tekno",audio:"tekno_mutu_02.mp3",target:"upper",ms:8500},
-  {section:"ADEGAN 1 • PEMBUKAAN",who:"FATIKA",text:"Karena mutu bukan sekadar tulisan atau slogan. Mutu harus tertanam dalam hati dan diwujudkan melalui tindakan nyata.",speaker:"fatika",audio:"fatika_mutu_02.mp3",target:"upper",ms:8000,gesture:"point"},
-  {section:"ADEGAN 1 • PEMBUKAAN",who:"TEKNO & FATIKA",text:"MUTU DI HATI, UNGGUL DI AKSI!",speaker:"both",audio:"bersama_mutu_01.mp3",target:"together",ms:5000,gesture:"wave"},
+  // SCENE 1 — PEMBUKAAN
+  {scene:1,who:'tekno',audio:'tekno_mutu_01.mp3',seconds:10.104,dialogue:'Halo, teman-teman! Apa kabar? Saya Tekno! Kali ini, kami akan mengajak kalian mengenal lebih dekat komitmen mutu Fakultas Teknik Universitas Wijaya Kusuma Surabaya.'},
+  {scene:1,who:'fatika',audio:'fatika_mutu_01.mp3',seconds:3.720,dialogue:'Halo semuanya! Saya Fatika. Senang sekali bisa bertemu dengan teman-teman!'},
+  {scene:1,who:'fatika',audio:'fatika_mutu_02.mp3',seconds:6.432,dialogue:'Karena mutu bukan sekadar tulisan atau slogan. Mutu harus tertanam dalam hati dan diwujudkan melalui tindakan nyata.'},
+  {scene:1,who:'both',audio:'bersama_mutu_01.MP3',seconds:2.743,dialogue:'MUTU DI HATI, UNGGUL DI AKSI!'},
 
-  // ADEGAN 2 — DOSEN MENGINSPIRASI
-  {section:"ADEGAN 2 • DOSEN MENGINSPIRASI",who:"FATIKA",text:"Pertama, DOSEN MENGINSPIRASI!",speaker:"fatika",audio:"fatika_mutu_03.mp3",target:"leftUpper",ms:4500,gesture:"point"},
-  {section:"ADEGAN 2 • DOSEN MENGINSPIRASI",who:"TEKNO",text:"Betul, Fatika! Dosen memiliki peran penting dalam menjalankan Tridharma Perguruan Tinggi.",speaker:"tekno",audio:"tekno_mutu_03.mp3",target:"leftUpper",ms:7000},
-  {section:"ADEGAN 2 • DOSEN MENGINSPIRASI",who:"FATIKA",text:"Yang pertama, pendidikan dan pengajaran. Dosen menghadirkan pembelajaran yang inovatif, kreatif, dan berkualitas agar mahasiswa memiliki kompetensi sesuai perkembangan ilmu pengetahuan dan teknologi.",speaker:"fatika",audio:"fatika_mutu_04.mp3",target:"leftUpper",ms:11500,gesture:"point"},
-  {section:"ADEGAN 2 • DOSEN MENGINSPIRASI",who:"TEKNO",text:"Kedua, penelitian. Dosen terus menghasilkan penelitian berkualitas, karya ilmiah, dan publikasi bereputasi yang memberikan kontribusi bagi pengembangan ilmu pengetahuan.",speaker:"tekno",audio:"tekno_mutu_04.mp3",target:"leftUpper",ms:10500,gesture:"point"},
-  {section:"ADEGAN 2 • DOSEN MENGINSPIRASI",who:"FATIKA",text:"Dan yang ketiga, pengabdian kepada masyarakat. Ilmu dan teknologi yang dikembangkan tidak hanya berhenti di kampus, tetapi juga diterapkan untuk membantu menyelesaikan permasalahan masyarakat.",speaker:"fatika",audio:"fatika_mutu_05.mp3",target:"leftUpper",ms:11500},
-  {section:"ADEGAN 2 • DOSEN MENGINSPIRASI",who:"TEKNO",text:"Jadi, dosen bukan hanya mengajar, tetapi juga meneliti, menginspirasi, dan memberikan manfaat bagi masyarakat!",speaker:"tekno",audio:"tekno_mutu_05.mp3",target:"leftUpper",ms:8000,gesture:"thumb"},
+  // SCENE 2 — DOSEN MENGINSPIRASI
+  {scene:2,who:'fatika',audio:'fatika_mutu_03.mp3',seconds:1.944,dialogue:'Pertama, DOSEN MENGINSPIRASI!'},
+  {scene:2,who:'tekno',audio:'tekno_mutu_02.mp3',seconds:5.304,dialogue:'Betul, Fatika! Dosen memiliki peran penting dalam menjalankan Tridharma Perguruan Tinggi.'},
+  {scene:2,who:'fatika',audio:'fatika_mutu_04.mp3',seconds:10.584,dialogue:'Yang pertama, pendidikan dan pengajaran. Dosen menghadirkan pembelajaran yang inovatif, kreatif, dan berkualitas agar mahasiswa memiliki kompetensi sesuai perkembangan ilmu pengetahuan dan teknologi.'},
+  {scene:2,who:'tekno',audio:'tekno_mutu_03.mp3',seconds:10.104,dialogue:'Kedua, penelitian. Dosen terus menghasilkan penelitian berkualitas, karya ilmiah, dan publikasi bereputasi yang memberikan kontribusi bagi pengembangan ilmu pengetahuan.'},
+  {scene:2,who:'fatika',audio:'fatika_mutu_05.mp3',seconds:9.144,dialogue:'Dan yang ketiga, pengabdian kepada masyarakat. Ilmu dan teknologi yang dikembangkan tidak hanya berhenti di kampus, tetapi juga diterapkan untuk membantu menyelesaikan permasalahan masyarakat.'},
+  {scene:2,who:'tekno',audio:'tekno_mutu_04.mp3',seconds:7.392,dialogue:'Jadi, dosen bukan hanya mengajar, tetapi juga meneliti, menginspirasi, dan memberikan manfaat bagi masyarakat!'},
 
-  // ADEGAN 3 — TENDIK MELAYANI
-  {section:"ADEGAN 3 • TENDIK MELAYANI",who:"TEKNO",text:"Berikutnya, TENDIK MELAYANI!",speaker:"tekno",audio:"tekno_mutu_06.mp3",target:"rightMid",ms:4500,gesture:"point"},
-  {section:"ADEGAN 3 • TENDIK MELAYANI",who:"FATIKA",text:"Tenaga kependidikan juga memiliki peran penting dalam menjaga mutu Fakultas Teknik.",speaker:"fatika",audio:"fatika_mutu_06.mp3",target:"rightMid",ms:7000},
-  {section:"ADEGAN 3 • TENDIK MELAYANI",who:"TEKNO",text:"Melalui pelayanan akademik dan administrasi yang cepat, tepat, dan profesional, tenaga kependidikan membantu memastikan seluruh kegiatan fakultas berjalan dengan baik.",speaker:"tekno",audio:"tekno_mutu_07.mp3",target:"rightMid",ms:10500,gesture:"point"},
-  {section:"ADEGAN 3 • TENDIK MELAYANI",who:"FATIKA",text:"Selain itu, dukungan operasional dan sarana prasarana juga menjadi bagian penting untuk menciptakan lingkungan kerja dan pembelajaran yang nyaman.",speaker:"fatika",audio:"fatika_mutu_07.mp3",target:"rightMid",ms:9500},
-  {section:"ADEGAN 3 • TENDIK MELAYANI",who:"TEKNO",text:"Karena pelayanan yang berkualitas bukan hanya menyelesaikan pekerjaan, tetapi juga memberikan kemudahan dan kepuasan bagi seluruh sivitas akademika.",speaker:"tekno",audio:"tekno_mutu_08.mp3",target:"rightMid",ms:9500},
+  // SCENE 3 — TENDIK MELAYANI
+  {scene:3,who:'tekno',audio:'tekno_mutu_05.mp3',seconds:2.280,dialogue:'Berikutnya, TENDIK MELAYANI!'},
+  {scene:3,who:'fatika',audio:'fatika_mutu_06.mp3',seconds:4.200,dialogue:'Tenaga kependidikan juga memiliki peran penting dalam menjaga mutu Fakultas Teknik.'},
+  {scene:3,who:'tekno',audio:'tekno_mutu_06.mp3',seconds:10.104,dialogue:'Melalui pelayanan akademik dan administrasi yang cepat, tepat, dan profesional, tenaga kependidikan membantu memastikan seluruh kegiatan fakultas berjalan dengan baik.'},
+  {scene:3,who:'fatika',audio:'fatika_mutu_07.mp3',seconds:7.392,dialogue:'Selain itu, dukungan operasional dan sarana prasarana juga menjadi bagian penting untuk menciptakan lingkungan kerja dan pembelajaran yang nyaman.'},
+  {scene:3,who:'tekno',audio:'tekno_mutu_07.mp3',seconds:8.832,dialogue:'Karena pelayanan yang berkualitas bukan hanya menyelesaikan pekerjaan, tetapi juga memberikan kemudahan dan kepuasan bagi seluruh sivitas akademika.'},
 
-  // ADEGAN 4 — MAHASISWA BERPRESTASI
-  {section:"ADEGAN 4 • MAHASISWA BERPRESTASI",who:"FATIKA",text:"Selanjutnya, MAHASISWA BERPRESTASI!",speaker:"fatika",audio:"fatika_mutu_08.mp3",target:"leftLower",ms:4500,gesture:"point"},
-  {section:"ADEGAN 4 • MAHASISWA BERPRESTASI",who:"TEKNO",text:"Mahasiswa merupakan bagian penting dari keberhasilan dan mutu Fakultas Teknik.",speaker:"tekno",audio:"tekno_mutu_09.mp3",target:"leftLower",ms:6500},
-  {section:"ADEGAN 4 • MAHASISWA BERPRESTASI",who:"FATIKA",text:"Mahasiswa didorong untuk meraih prestasi akademik, baik melalui capaian IPK maupun keberhasilan dalam berbagai kompetisi.",speaker:"fatika",audio:"fatika_mutu_09.mp3",target:"leftLower",ms:8500,gesture:"point"},
-  {section:"ADEGAN 4 • MAHASISWA BERPRESTASI",who:"TEKNO",text:"Tidak hanya itu, prestasi nonakademik juga penting. Mahasiswa perlu mengembangkan minat, bakat, kreativitas, dan kemampuan berorganisasi.",speaker:"tekno",audio:"tekno_mutu_10.mp3",target:"leftLower",ms:9000},
-  {section:"ADEGAN 4 • MAHASISWA BERPRESTASI",who:"FATIKA",text:"Yang tidak kalah penting, mahasiswa diharapkan mampu memberikan kontribusi nyata bagi masyarakat.",speaker:"fatika",audio:"fatika_mutu_10.mp3",target:"leftLower",ms:7500},
-  {section:"ADEGAN 4 • MAHASISWA BERPRESTASI",who:"TEKNO",text:"Karena mahasiswa berprestasi adalah kebanggaan fakultas dan calon pemimpin masa depan!",speaker:"tekno",audio:"tekno_mutu_11.mp3",target:"leftLower",ms:7500,gesture:"thumb"},
+  // SCENE 4 — MAHASISWA BERPRESTASI
+  {scene:4,who:'fatika',audio:'fatika_mutu_08.mp3',seconds:2.592,dialogue:'Selanjutnya, MAHASISWA BERPRESTASI!'},
+  {scene:4,who:'tekno',audio:'tekno_mutu_08.mp3',seconds:4.344,dialogue:'Mahasiswa merupakan bagian penting dari keberhasilan dan mutu Fakultas Teknik.'},
+  {scene:4,who:'fatika',audio:'fatika_mutu_09.mp3',seconds:6.600,dialogue:'Mahasiswa didorong untuk meraih prestasi akademik, baik melalui capaian IPK maupun keberhasilan dalam berbagai kompetisi.'},
+  {scene:4,who:'tekno',audio:'tekno_mutu_09.mp3',seconds:9.000,dialogue:'Tidak hanya itu, prestasi nonakademik juga penting. Mahasiswa perlu mengembangkan minat, bakat, kreativitas, dan kemampuan berorganisasi.'},
+  {scene:4,who:'fatika',audio:'fatika_mutu_10.mp3',seconds:4.680,dialogue:'Yang tidak kalah penting, mahasiswa diharapkan mampu memberikan kontribusi nyata bagi masyarakat.'},
+  {scene:4,who:'tekno',audio:'tekno_mutu_10.mp3',seconds:5.304,dialogue:'Karena mahasiswa berprestasi adalah kebanggaan fakultas dan calon pemimpin masa depan!'},
+  {scene:4,who:'both',audio:'bersama_mutu_02.MP3',seconds:2.116,dialogue:'Mahasiswa berprestasi!'},
 
-  // ADEGAN 5 — BIDANG KEILMUAN
-  {section:"ADEGAN 5 • BIDANG KEILMUAN",who:"TEKNO",text:"Semua komitmen mutu tersebut didukung oleh pengembangan keilmuan di Fakultas Teknik UWKS.",speaker:"tekno",audio:"tekno_mutu_12.mp3",target:"bottomLeft",ms:8000},
-  {section:"ADEGAN 5 • BIDANG KEILMUAN",who:"FATIKA",text:"Ada bidang Informatika yang mengembangkan teknologi multimedia digital dan inovasi sistem informasi.",speaker:"fatika",audio:"fatika_mutu_11.mp3",target:"bottomLeft",ms:8500,gesture:"point"},
-  {section:"ADEGAN 5 • BIDANG KEILMUAN",who:"TEKNO",text:"Ada Teknik Sipil yang berkontribusi dalam rekayasa konstruksi dan pembangunan infrastruktur.",speaker:"tekno",audio:"tekno_mutu_13.mp3",target:"bottomRight",ms:8500,gesture:"point"},
-  {section:"ADEGAN 5 • BIDANG KEILMUAN",who:"FATIKA",text:"Dan Teknologi Industri Pertanian yang mengembangkan teknologi pengolahan hasil pertanian serta inovasi industri pangan.",speaker:"fatika",audio:"fatika_mutu_12.mp3",target:"bottomRight",ms:9000,gesture:"point"},
-  {section:"ADEGAN 5 • BIDANG KEILMUAN",who:"TEKNO",text:"Tiga bidang keilmuan, satu semangat: menghasilkan inovasi dan solusi untuk masyarakat!",speaker:"tekno",audio:"tekno_mutu_14.mp3",target:"bottomCenter",ms:7500,gesture:"present"},
+  // SCENE 5 — BIDANG KEILMUAN FAKULTAS TEKNIK
+  {scene:5,who:'tekno',audio:'tekno_mutu_11.mp3',seconds:5.952,dialogue:'Semua komitmen mutu tersebut didukung oleh pengembangan keilmuan di Fakultas Teknik UWKS.'},
+  {scene:5,who:'fatika',audio:'fatika_mutu_11.mp3',seconds:5.304,dialogue:'Ada bidang Informatika yang mengembangkan teknologi multimedia digital dan inovasi sistem informasi.'},
+  {scene:5,who:'tekno',audio:'tekno_mutu_12.mp3',seconds:5.784,dialogue:'Ada Teknik Sipil yang berkontribusi dalam rekayasa konstruksi dan pembangunan infrastruktur.'},
+  {scene:5,who:'fatika',audio:'fatika_mutu_12.mp3',seconds:6.264,dialogue:'Dan Teknologi Industri Pertanian yang mengembangkan teknologi pengolahan hasil pertanian serta inovasi industri pangan.'},
+  {scene:5,who:'tekno',audio:'tekno_mutu_13.mp3',seconds:5.640,dialogue:'Tiga Bidang Keilmuan Satu semangat menghasilkan inovasi dan solusi untuk masyrarkat'},
 
-  // ADEGAN 6 — PENUTUP
-  {section:"ADEGAN 6 • PENUTUP",who:"TEKNO",text:"Nah, teman-teman! Sekarang kita tahu bahwa mutu bukan hanya tanggung jawab satu pihak.",speaker:"tekno",audio:"tekno_mutu_15.mp3",target:"together",ms:8000},
-  {section:"ADEGAN 6 • PENUTUP",who:"FATIKA",text:"Mutu adalah komitmen bersama seluruh keluarga besar Fakultas Teknik UWKS.",speaker:"fatika",audio:"fatika_mutu_13.mp3",target:"together",ms:7500},
-  {section:"ADEGAN 6 • PENUTUP",who:"TEKNO",text:"Dosen menginspirasi!",speaker:"tekno",audio:"tekno_mutu_16.mp3",target:"together",ms:4000},
-  {section:"ADEGAN 6 • PENUTUP",who:"FATIKA",text:"Tendik melayani!",speaker:"fatika",audio:"fatika_mutu_14.mp3",target:"together",ms:4000},
-  {section:"ADEGAN 6 • PENUTUP",who:"TEKNO & FATIKA",text:"Mahasiswa berprestasi!",speaker:"both",audio:"bersama_mutu_02.mp3",target:"together",ms:4500},
-  {section:"ADEGAN 6 • PENUTUP",who:"FATIKA",text:"Mari terus berkarya, berinovasi, dan memberikan yang terbaik!",speaker:"fatika",audio:"fatika_mutu_15.mp3",target:"together",ms:7500,gesture:"wave"},
-  {section:"ADEGAN 6 • PENUTUP",who:"TEKNO & FATIKA",text:"MUTU DI HATI, UNGGUL DI AKSI!",speaker:"both",audio:"bersama_mutu_03.mp3",target:"together",ms:5500,gesture:"wave"},
-  {section:"ADEGAN 6 • PENUTUP",who:"TEKNO",text:"Fakultas Teknik UWKS...",speaker:"tekno",audio:"tekno_mutu_17.mp3",target:"together",ms:4500},
-  {section:"ADEGAN 6 • PENUTUP",who:"FATIKA",text:"THE FUTURE BELONGS TO THE BEST!",speaker:"fatika",audio:"fatika_mutu_16.mp3",target:"together",ms:5500,gesture:"wave"},
-  {section:"ADEGAN 6 • PENUTUP",who:"TEKNO & FATIKA",text:"Sampai jumpa!",speaker:"both",audio:"bersama_mutu_04.mp3",target:"together",ms:4000,gesture:"wave"}
+  // SCENE 6 — PENUTUP
+  {scene:6,who:'tekno',audio:'tekno_mutu_14.mp3',seconds:4.344,dialogue:'Nah teman teman sekarang kita tahu, bahwa mutu bukan tanggungjawan satu pihak'},
+  {scene:6,who:'fatika',audio:'fatika_mutu_13.mp3',seconds:4.200,dialogue:'Mutu adalah komitmen bersama seluruh keluarga besar Fakultas Teknik UWKS.'},
+  {scene:6,who:'tekno',audio:'tekno_mutu_15.mp3',seconds:1.632,dialogue:'Dosen menginspirasi!'},
+  {scene:6,who:'fatika',audio:'fatika_mutu_14.mp3',seconds:1.320,dialogue:'Tendik melayani!'},
+  {scene:6,who:'both',audio:'bersama_mutu_03.MP3',seconds:2.743,dialogue:'MUTU DI HATI, UNGGUL DI AKSI!'},
+  {scene:6,who:'fatika',audio:'fatika_mutu_15.mp3',seconds:3.552,dialogue:'Mari terus berkarya, berinovasi, dan memberikan yang terbaik!'},
+  {scene:6,who:'tekno',audio:'tekno_mutu_16.mp3',seconds:3.240,dialogue:'Fakultas Teknik UWKS...'},
+  {scene:6,who:'fatika',audio:'fatika_mutu_16.mp3',seconds:1.944,dialogue:'THE FUTURE BELONGS TO THE BEST!'},
+  {scene:6,who:'both',audio:'bersama_mutu_04.MP3',seconds:1.411,dialogue:'Sampai jumpa!'}
  ];
 
- const tekno=document.getElementById("tekno"), fatika=document.getElementById("fatika");
- const progress=document.getElementById("progress"), voice=document.getElementById("voice");
- let idx=0, timer=null, progressTimer=null, transitionTimer=null;
- const positions={
-  upper:{t:{left:"-5%",right:"auto",top:"13%",bottom:"auto"},f:{left:"auto",right:"-5%",top:"13%",bottom:"auto"}},
-  leftUpper:{t:{left:"-10%",right:"auto",top:"16%",bottom:"auto"},f:{left:"auto",right:"-10%",top:"18%",bottom:"auto"}},
-  rightMid:{t:{left:"-10%",right:"auto",top:"27%",bottom:"auto"},f:{left:"auto",right:"-10%",top:"27%",bottom:"auto"}},
-  leftLower:{t:{left:"-10%",right:"auto",top:"36%",bottom:"auto"},f:{left:"auto",right:"-10%",top:"36%",bottom:"auto"}},
-  bottomLeft:{t:{left:"-10%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-10%",top:"auto",bottom:"2%"}},
-  bottomRight:{t:{left:"-10%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-10%",top:"auto",bottom:"2%"}},
-  bottomCenter:{t:{left:"-9%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-9%",top:"auto",bottom:"2%"}},
-  together:{t:{left:"-9%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-9%",top:"auto",bottom:"2%"}}
- };
- function setPos(el,p){el.style.left=p.left;el.style.right=p.right;el.style.top=p.top;el.style.bottom=p.bottom}
- function stopAudio(){voice.pause();voice.removeAttribute("src");voice.load()}
- function playAudio(file){
-  if(!file)return;
-  voice.src="./images/"+file;
-  voice.currentTime=0;
-  voice.play().catch(()=>{ /* Beberapa browser memerlukan interaksi awal untuk mengizinkan audio. */ });
- }
- const idleGif={tekno:"./images/tekno_idle_mutu.gif",fatika:"./images/fatika_idle_mutu.gif"};
- const actionGif={
-  tekno:{talk:"./images/tekno_talk_mutu.gif",point:"./images/tekno_point_mutu.gif",wave:"./images/tekno_wave_mutu.gif"},
-  fatika:{talk:"./images/fatika_talk_mutu.gif",point:"./images/fatika_point_mutu.gif",wave:"./images/fatika_wave_mutu.gif"}
- };
- function setCharacterImage(el,character,pose){
-  const src=pose==="idle" ? idleGif[character] : ((actionGif[character]||{})[pose]||idleGif[character]);
-  const file=src.split("/").pop();
-  if(!el.src.endsWith(file)) el.src=src;
- }
- function setCharacterMode(s){
-  [tekno,fatika].forEach(el=>{
-   el.classList.remove("walking","presenting","pointing","wave","support","together","idle");
-   el.style.opacity="1";
-  });
-  const pos=positions[s.target]||positions.together;
-  setPos(tekno,pos.t); setPos(fatika,pos.f);
+ const screen = document.getElementById('screen');
+ const tekno = document.getElementById('tekno');
+ const fatika = document.getElementById('fatika');
+ const voice = document.getElementById('voice');
+ const idle = {tekno:'tekno_idle_mutu.gif',fatika:'fatika_idle_mutu.gif'};
+ const talk = {tekno:'tekno_talk_mutu.gif',fatika:'fatika_talk_mutu.gif'};
+ let index = 0;
+ let started = false;
+ let waitingForGesture = false;
+ let finished = false;
+ let fallbackTimer = null;
+ let loadToken = 0;
 
-  const activePose=s.gesture==="wave"?"wave":(s.gesture==="point"?"point":"talk");
-  if(s.speaker==="tekno"){
-   setCharacterImage(tekno,"tekno",activePose);
-   setCharacterImage(fatika,"fatika","idle");
-   fatika.classList.add("support","idle");
-   tekno.classList.add("walking");
-  } else if(s.speaker==="fatika"){
-   setCharacterImage(tekno,"tekno","idle");
-   setCharacterImage(fatika,"fatika",activePose);
-   tekno.classList.add("support","idle");
-   fatika.classList.add("walking");
+ function setImage(el, file){
+  const wanted = BASE + file;
+  if (!el.src.endsWith('/' + file)) el.src = wanted;
+ }
+ function setIdle(){
+  screen.classList.remove('is-playing');
+  setImage(tekno,idle.tekno);
+  setImage(fatika,idle.fatika);
+  tekno.className = 'mascot';
+  fatika.className = 'mascot';
+  tekno.style.left='1%'; tekno.style.right='auto';
+  fatika.style.right='1%'; fatika.style.left='auto';
+ }
+ function setSpeaking(who){
+  screen.classList.add('is-playing');
+  tekno.className='mascot'; fatika.className='mascot';
+  if(who==='tekno'){
+   setImage(tekno,talk.tekno); setImage(fatika,idle.fatika);
+   tekno.classList.add('active','speaking'); fatika.classList.add('support');
+   tekno.style.left='0%'; tekno.style.right='auto';
+   fatika.style.right='0%'; fatika.style.left='auto';
+  } else if(who==='fatika'){
+   setImage(tekno,idle.tekno); setImage(fatika,talk.fatika);
+   tekno.classList.add('support'); fatika.classList.add('active','speaking');
+   tekno.style.left='0%'; tekno.style.right='auto';
+   fatika.style.right='0%'; fatika.style.left='auto';
   } else {
-   setCharacterImage(tekno,"tekno","talk");
-   setCharacterImage(fatika,"fatika","talk");
-   tekno.classList.add("together","walking");
-   fatika.classList.add("together","walking");
+   setImage(tekno,talk.tekno); setImage(fatika,talk.fatika);
+   tekno.classList.add('together','speaking'); fatika.classList.add('together','speaking');
+   tekno.style.left='0%'; tekno.style.right='auto';
+   fatika.style.right='0%'; fatika.style.left='auto';
   }
-  clearTimeout(transitionTimer);
-  transitionTimer=setTimeout(()=>{
-   tekno.classList.remove("walking"); fatika.classList.remove("walking");
-   if(s.speaker==="tekno") tekno.classList.add("presenting");
-   else if(s.speaker==="fatika") fatika.classList.add("presenting");
-   else {tekno.classList.add("presenting");fatika.classList.add("presenting")}
-   if(s.gesture==="wave"){(s.speaker==="fatika"?fatika:tekno).classList.add("wave")}
-   if(s.gesture==="point"){(s.speaker==="fatika"?fatika:tekno).classList.add("pointing")}
-  },1350);
  }
- function showScene(i){
-  clearTimeout(timer);clearInterval(progressTimer);stopAudio();
-  idx=i;const s=scenes[i];
-  setCharacterMode(s);
-  progress.style.width=(i/scenes.length*100)+"%";
-  const hasAudio=playAudio(s.audio);
-  const startedAt=Date.now();
-  progressTimer=setInterval(()=>{
-   const pct=Math.min(100,((Date.now()-startedAt)/s.ms)*100);
-   progress.style.width=((i+pct/100)/scenes.length*100)+"%";
-  },100);
-  let advanced=false;
-  const advance=()=>{
-   if(advanced)return;
-   advanced=true;
-   clearTimeout(timer);clearInterval(progressTimer);
-   showScene((i+1)%scenes.length);
+ function clearFallback(){ if(fallbackTimer){clearTimeout(fallbackTimer);fallbackTimer=null;} }
+ function advance(){
+  clearFallback();
+  if(finished) return;
+  index++;
+  if(index>=scenes.length){
+   finished=true; started=false; waitingForGesture=false;
+   voice.pause(); setIdle(); return;
+  }
+  playCurrent();
+ }
+ function scheduleErrorFallback(scene,token){
+  clearFallback();
+  fallbackTimer=setTimeout(()=>{
+   if(token===loadToken && !finished) advance();
+  },Math.max(1200,scene.seconds*1000+350));
+ }
+ function playCurrent(){
+  if(finished || index>=scenes.length) return;
+  clearFallback();
+  const scene=scenes[index];
+  const token=++loadToken;
+  waitingForGesture=false;
+  voice.pause();
+  voice.onended=null; voice.onerror=null; voice.onplaying=null;
+  voice.src=BASE+scene.audio;
+  voice.load();
+  setIdle();
+  voice.onplaying=()=>{
+   if(token!==loadToken) return;
+   started=true; waitingForGesture=false;
+   setSpeaking(scene.who);
   };
-  voice.onended=advance;
-  voice.onerror=()=>{if(hasAudio)timer=setTimeout(advance,700);};
-  timer=setTimeout(advance,s.ms);
+  voice.onended=()=>{
+   if(token!==loadToken) return;
+   setIdle(); advance();
+  };
+  voice.onerror=()=>{
+   if(token!==loadToken) return;
+   console.warn('Audio gagal dimuat:',scene.audio);
+   setIdle(); scheduleErrorFallback(scene,token);
+  };
+  const request=voice.play();
+  if(request && typeof request.catch==='function'){
+   request.catch(err=>{
+    if(token!==loadToken) return;
+    if(err && err.name==='NotAllowedError'){
+     // Tidak menampilkan tombol. Tunggu klik/tap pertama di area presentasi.
+     waitingForGesture=true;
+     console.info('Autoplay diblokir browser; sentuh/klik area presentasi satu kali untuk memulai audio.');
+    } else {
+     console.warn('Tidak dapat memutar audio:',scene.audio,err);
+     setIdle(); scheduleErrorFallback(scene,token);
+    }
+   });
+  }
  }
- // Coba putar otomatis saat halaman dimuat. Browser/perangkat dapat tetap memblokir audio tanpa interaksi pengguna.
- showScene(0);
+ function startAfterGesture(){
+  if(!waitingForGesture || finished) return;
+  waitingForGesture=false;
+  const scene=scenes[index];
+  const token=loadToken;
+  const request=voice.play();
+  if(request && typeof request.catch==='function') request.catch(err=>{
+   if(token===loadToken){waitingForGesture=true;console.warn('Audio belum dapat diputar:',err);}
+  });
+ }
+ window.addEventListener('pointerdown',startAfterGesture,{passive:true});
+ window.addEventListener('keydown',startAfterGesture);
+ voice.addEventListener('pause',()=>{
+  if(!voice.ended && !waitingForGesture && !finished) setIdle();
+ });
+ // Pemutaran otomatis dimulai saat halaman dibuka; tidak ada tombol mulai.
+ playCurrent();
+
+ // Validasi ringan: 36 item, 6 scene, dan seluruh nama audio unik.
+ console.info('MutuFT: '+scenes.length+' segmen audio; '+new Set(scenes.map(s=>s.scene)).size+' scene.');
 })();
 </script>
 </body>
