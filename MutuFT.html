@@ -15,24 +15,28 @@ body{display:grid;place-items:center}
  aspect-ratio:9/16;overflow:hidden;background:#eaf6ff;isolation:isolate;box-shadow:0 0 35px #0008
 }
 #poster{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-3}
-#veil{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(180deg,transparent 52%,rgba(2,23,54,.08) 68%,rgba(2,23,54,.35) 100%)}
+#veil{position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:linear-gradient(90deg,rgba(4,30,67,.13),transparent 12%,transparent 88%,rgba(4,30,67,.13)),
+ linear-gradient(180deg,rgba(255,255,255,.025) 0%,transparent 18%,transparent 82%,rgba(3,27,60,.18) 100%)}
+#screen:after{content:"";position:absolute;inset:7px;z-index:2;pointer-events:none;border:1px solid rgba(255,211,65,.58);
+ border-radius:13px;box-shadow:inset 0 0 24px rgba(5,42,86,.08)}
+
 .mascot{
- position:absolute;width:82%;height:82%;object-fit:contain;object-position:center bottom;
+ position:absolute;width:63%;height:63%;object-fit:contain;object-position:center bottom;
  z-index:8;filter:drop-shadow(0 7px 10px #001b3a77);
  transition:left 1.7s cubic-bezier(.18,.72,.2,1),right 1.7s cubic-bezier(.18,.72,.2,1),
  top 1.7s cubic-bezier(.18,.72,.2,1),bottom 1.7s cubic-bezier(.18,.72,.2,1),
  width .8s ease,height .8s ease,opacity .4s ease;
  will-change:left,right,top,bottom,transform
 }
-.mascot.support{width:48%;height:48%;z-index:7;opacity:.94}
-.mascot.together{width:56%;height:56%}
+.mascot.support{width:42%;height:42%;z-index:7;opacity:1}
+.mascot.together{width:48%;height:48%}
 .mascot.walking{animation:walkBob .38s ease-in-out infinite alternate}
-.mascot.idle{animation:idleBreath 2.8s ease-in-out infinite}
 .mascot.presenting{animation:presentBob 1.8s ease-in-out infinite}
 .mascot.pointing{animation:pointGesture 1.2s ease-in-out infinite}
 .mascot.wave{animation:wave 0.7s ease-in-out 3}
 @keyframes walkBob{from{translate:0 0;rotate:-1deg}to{translate:0 -12px;rotate:1deg}}
-@keyframes idleBreath{0%,100%{translate:0 0;scale:1}50%{translate:0 -4px;scale:1.008}}
+50%{translate:0 -4px;scale:1.008}}
 @keyframes presentBob{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @keyframes pointGesture{0%,100%{translate:0 0;rotate:0deg}35%{translate:0 -7px;rotate:-2deg}70%{translate:0 -2px;rotate:1deg}}
 @keyframes wave{0%,100%{rotate:0deg}25%{rotate:-6deg;translate:0 -6px}75%{rotate:6deg;translate:0 -3px}}
@@ -108,26 +112,16 @@ body{display:grid;place-items:center}
  const progress=document.getElementById("progress"), voice=document.getElementById("voice");
  let idx=0, timer=null, progressTimer=null, transitionTimer=null;
  const positions={
-  upper:{t:{left:"-4%",right:"auto",top:"20%",bottom:"auto"},f:{left:"auto",right:"-4%",top:"20%",bottom:"auto"}},
-  leftUpper:{t:{left:"-19%",right:"auto",top:"19%",bottom:"auto"},f:{left:"auto",right:"-19%",top:"23%",bottom:"auto"}},
-  rightMid:{t:{left:"-19%",right:"auto",top:"34%",bottom:"auto"},f:{left:"auto",right:"-19%",top:"34%",bottom:"auto"}},
-  leftLower:{t:{left:"-19%",right:"auto",top:"49%",bottom:"auto"},f:{left:"auto",right:"-19%",top:"49%",bottom:"auto"}},
-  bottomLeft:{t:{left:"-19%",right:"auto",top:"55%",bottom:"auto"},f:{left:"auto",right:"-19%",top:"55%",bottom:"auto"}},
-  bottomRight:{t:{left:"-19%",right:"auto",top:"55%",bottom:"auto"},f:{left:"auto",right:"-19%",top:"55%",bottom:"auto"}},
-  bottomCenter:{t:{left:"-16%",right:"auto",top:"53%",bottom:"auto"},f:{left:"auto",right:"-16%",top:"53%",bottom:"auto"}},
-  together:{t:{left:"-16%",right:"auto",top:"53%",bottom:"auto"},f:{left:"auto",right:"-16%",top:"53%",bottom:"auto"}}
+  upper:{t:{left:"-5%",right:"auto",top:"13%",bottom:"auto"},f:{left:"auto",right:"-5%",top:"13%",bottom:"auto"}},
+  leftUpper:{t:{left:"-10%",right:"auto",top:"16%",bottom:"auto"},f:{left:"auto",right:"-10%",top:"18%",bottom:"auto"}},
+  rightMid:{t:{left:"-10%",right:"auto",top:"27%",bottom:"auto"},f:{left:"auto",right:"-10%",top:"27%",bottom:"auto"}},
+  leftLower:{t:{left:"-10%",right:"auto",top:"36%",bottom:"auto"},f:{left:"auto",right:"-10%",top:"36%",bottom:"auto"}},
+  bottomLeft:{t:{left:"-10%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-10%",top:"auto",bottom:"2%"}},
+  bottomRight:{t:{left:"-10%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-10%",top:"auto",bottom:"2%"}},
+  bottomCenter:{t:{left:"-9%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-9%",top:"auto",bottom:"2%"}},
+  together:{t:{left:"-9%",right:"auto",top:"auto",bottom:"2%"},f:{left:"auto",right:"-9%",top:"auto",bottom:"2%"}}
  };
  function setPos(el,p){el.style.left=p.left;el.style.right=p.right;el.style.top=p.top;el.style.bottom=p.bottom}
-
- const baseGif={tekno:"./images/tekno_mutu.gif",fatika:"./images/fatika_mutu.gif"};
- const poseGif={
-  tekno:{talk:"./images/tekno_talk_mutu.gif",point:"./images/tekno_point_mutu.gif",wave:"./images/tekno_wave_mutu.gif"},
-  fatika:{talk:"./images/fatika_talk_mutu.gif",point:"./images/fatika_point_mutu.gif",wave:"./images/fatika_wave_mutu.gif"}
- };
- function setPose(el,character,pose){
-  const src=(poseGif[character]&&poseGif[character][pose])||baseGif[character];
-  if(!el.src.endsWith(src.split("/").pop())) el.src=src;
- }
  function stopAudio(){voice.pause();voice.removeAttribute("src");voice.load()}
  function playAudio(file){
   if(!file)return;
@@ -135,21 +129,46 @@ body{display:grid;place-items:center}
   voice.currentTime=0;
   voice.play().catch(()=>{ /* Beberapa browser memerlukan interaksi awal untuk mengizinkan audio. */ });
  }
+ const idleGif={tekno:"./images/tekno_idle_mutu.gif",fatika:"./images/fatika_idle_mutu.gif"};
+ const actionGif={
+  tekno:{talk:"./images/tekno_talk_mutu.gif",point:"./images/tekno_point_mutu.gif",wave:"./images/tekno_wave_mutu.gif"},
+  fatika:{talk:"./images/fatika_talk_mutu.gif",point:"./images/fatika_point_mutu.gif",wave:"./images/fatika_wave_mutu.gif"}
+ };
+ function setCharacterImage(el,character,pose){
+  const src=pose==="idle" ? idleGif[character] : ((actionGif[character]||{})[pose]||idleGif[character]);
+  const file=src.split("/").pop();
+  if(!el.src.endsWith(file)) el.src=src;
+ }
  function setCharacterMode(s){
-  [tekno,fatika].forEach(el=>{el.classList.remove("walking","presenting","pointing","wave","support","together","idle");el.classList.add("idle");el.style.opacity="1"});
+  [tekno,fatika].forEach(el=>{
+   el.classList.remove("walking","presenting","pointing","wave","support","together","idle");
+   el.style.opacity="1";
+  });
   const pos=positions[s.target]||positions.together;
   setPos(tekno,pos.t); setPos(fatika,pos.f);
-  const activePose = s.gesture==="wave" ? "wave" : (s.gesture==="point" ? "point" : "talk");
-  setPose(tekno,"tekno",s.speaker==="tekno" ? activePose : "talk");
-  setPose(fatika,"fatika",s.speaker==="fatika" ? activePose : "talk");
-  if(s.speaker==="tekno"){fatika.classList.add("support");tekno.classList.add("walking")}
-  else if(s.speaker==="fatika"){tekno.classList.add("support");fatika.classList.add("walking")}
-  else {tekno.classList.add("together");fatika.classList.add("together");tekno.classList.add("walking");fatika.classList.add("walking")}
+
+  const activePose=s.gesture==="wave"?"wave":(s.gesture==="point"?"point":"talk");
+  if(s.speaker==="tekno"){
+   setCharacterImage(tekno,"tekno",activePose);
+   setCharacterImage(fatika,"fatika","idle");
+   fatika.classList.add("support","idle");
+   tekno.classList.add("walking");
+  } else if(s.speaker==="fatika"){
+   setCharacterImage(tekno,"tekno","idle");
+   setCharacterImage(fatika,"fatika",activePose);
+   tekno.classList.add("support","idle");
+   fatika.classList.add("walking");
+  } else {
+   setCharacterImage(tekno,"tekno","talk");
+   setCharacterImage(fatika,"fatika","talk");
+   tekno.classList.add("together","walking");
+   fatika.classList.add("together","walking");
+  }
   clearTimeout(transitionTimer);
   transitionTimer=setTimeout(()=>{
-   tekno.classList.remove("walking");fatika.classList.remove("walking");
-   if(s.speaker==="tekno")tekno.classList.add("presenting");
-   else if(s.speaker==="fatika")fatika.classList.add("presenting");
+   tekno.classList.remove("walking"); fatika.classList.remove("walking");
+   if(s.speaker==="tekno") tekno.classList.add("presenting");
+   else if(s.speaker==="fatika") fatika.classList.add("presenting");
    else {tekno.classList.add("presenting");fatika.classList.add("presenting")}
    if(s.gesture==="wave"){(s.speaker==="fatika"?fatika:tekno).classList.add("wave")}
    if(s.gesture==="point"){(s.speaker==="fatika"?fatika:tekno).classList.add("pointing")}
